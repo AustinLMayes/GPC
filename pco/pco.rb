@@ -22,7 +22,7 @@ module PCO
 
     # Find the latest plan for a service type
     def get_plan(service_type_id, page = 1, last = nil, res = [])
-        puts "Getting plan page #{page}..."
+        warn "Getting plan page #{page}..."
         today = Date.today
         plans = @pco_api.services.v2.service_types[service_type_id].plans.get(order: "-sort_date", per_page: 50, offset: (page - 1) * 50)["data"]
         plans.each do |plan|
@@ -56,6 +56,30 @@ module PCO
         }
     end
 
+    # Items of a plan in order, with start offsets, song arrangements, keys and notes
+    def plan_run_sheet(service_type_id, plan_id)
+        plan = @pco_api.services.v2.service_types[service_type_id].plans[plan_id]
+        attrs = plan.get["data"]["attributes"]
+        res = plan.items.get(per_page: 100, include: "song,arrangement,key,item_notes")
+        included = (res["included"] || []).to_h { |inc| [[inc["type"], inc["id"]], inc["attributes"]] }
+        offset = -res["data"].sum { |item| item["attributes"]["service_position"] == "pre" ? item["attributes"]["length"].to_i : 0 }
+        items = res["data"].sort_by { |item| item["attributes"]["sequence"] }.map do |item|
+            entry = run_sheet_item(item, included, offset)
+            offset += entry[:length]
+            entry
+        end
+        {
+            id: plan_id.to_s,
+            service_type_id: service_type_id.to_s,
+            title: attrs["title"],
+            series_title: attrs["series_title"],
+            dates: attrs["dates"],
+            sort_date: attrs["sort_date"],
+            total_length: attrs["total_length"],
+            items: items
+        }
+    end
+
     # Execute methods on items in a plan
     def act_on_items(plan, song, header, generic)
         info "Getting items for plan #{plan['attributes']['sort_date']}..."
@@ -78,6 +102,52 @@ module PCO
     end
 
     private
+
+    def run_sheet_item(item, included, offset)
+        attrs = item["attributes"]
+        rel = item["relationships"]
+        notes = (rel.dig("item_notes", "data") || []).filter_map { |ref| included[["ItemNote", ref["id"]]] }
+        entry = {
+            id: item["id"],
+            title: attrs["title"].to_s.strip,
+            item_type: attrs["item_type"],
+            service_position: attrs["service_position"],
+            length: attrs["length"].to_i,
+            start_offset: offset,
+            key_name: attrs["key_name"],
+            description: attrs["description"],
+            notes: notes.map { |note| { category: note["category_name"], content: note["content"] } }
+        }
+        return entry unless attrs["item_type"] == "song"
+        entry.merge(run_sheet_song(rel, included))
+    end
+
+    def run_sheet_song(rel, included)
+        song_id = rel.dig("song", "data", "id")
+        arrangement_id = rel.dig("arrangement", "data", "id")
+        song = included[["Song", song_id]] || {}
+        arrangement = included[["Arrangement", arrangement_id]]
+        key = included[["Key", rel.dig("key", "data", "id")]]
+        res = {
+            song_id: song_id,
+            ccli_number: song["ccli_number"],
+            arrangement_id: arrangement_id,
+            arrangement_name: arrangement&.dig("name"),
+            key: key && key.slice("name", "starting_key", "ending_key").transform_keys(&:to_sym),
+            arrangement_keys: []
+        }
+        if arrangement.nil?
+            warning " - No arrangement for song #{song_id}"
+            return res
+        end
+        begin
+            res.merge!(get_song_info(song_id, arrangement_id))
+            res[:arrangement_keys] = @pco_api.services.v2.songs[song_id].arrangements[arrangement_id].keys.get["data"].map { |k| k["attributes"]["starting_key"] }
+        rescue => e
+            warning " - Could not get arrangement #{arrangement_id} for song #{song_id}: #{e.message}"
+        end
+        res
+    end
 
     def special_case_author(name)
         return case name.downcase
