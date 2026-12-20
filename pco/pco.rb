@@ -80,6 +80,13 @@ module PCO
         }
     end
 
+    IN_SCOPE = ["Sunday AM Service", "Sunday PM Service", "Wednesday Service", "Special Events"]
+
+    def upcoming(from, to, names = IN_SCOPE)
+        types = @pco_api.services.v2.service_types.get(per_page: 100)["data"].select { |type| names.include?(type["attributes"]["name"]) }
+        types.flat_map { |type| upcoming_plans(type, from, to) }.sort_by { |plan| plan[:service_at] }
+    end
+
     # Execute methods on items in a plan
     def act_on_items(plan, song, header, generic)
         info "Getting items for plan #{plan['attributes']['sort_date']}..."
@@ -102,6 +109,31 @@ module PCO
     end
 
     private
+
+    def upcoming_plans(type, from, to)
+        res = @pco_api.services.v2.service_types[type["id"]].plans.get(filter: "after,before", after: from.to_date.iso8601,
+            before: (to.to_date + 1).iso8601, order: "sort_date", per_page: 100, include: "plan_times")
+        starts = (res["included"] || []).select { |inc| inc["attributes"]["time_type"] == "service" }
+            .to_h { |inc| [inc["id"], Time.parse(inc["attributes"]["starts_at"])] }
+        res["data"].filter_map do |plan|
+            attrs = plan["attributes"]
+            service_at = plan.dig("relationships", "plan_times", "data").to_a.filter_map { |ref| starts[ref["id"]] }.min
+            if service_at.nil?
+                warning "#{type["attributes"]["name"]} plan #{plan["id"]} (#{attrs["sort_date"]}) has no service time"
+                next
+            end
+            next unless service_at.between?(from, to)
+            {
+                plan_id: plan["id"],
+                service_type_id: type["id"],
+                service_type: type["attributes"]["name"],
+                date: attrs["sort_date"][0, 10],
+                service_at: service_at.utc.iso8601,
+                title: attrs["title"],
+                series_title: attrs["series_title"]
+            }
+        end
+    end
 
     def run_sheet_item(item, included, offset)
         attrs = item["attributes"]
