@@ -165,6 +165,7 @@ module PCO
             ccli_number: song["ccli_number"],
             arrangement_id: arrangement_id,
             arrangement_name: arrangement&.dig("name"),
+            sequence: (arrangement&.dig("sequence_full") || []).map { |part| part.values_at("label", "number").join(" ").strip },
             key: key && key.slice("name", "starting_key", "ending_key").transform_keys(&:to_sym),
             arrangement_keys: []
         }
