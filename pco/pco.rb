@@ -8,11 +8,20 @@ require 'active_support/time'
 module PCO
     extend self
 
-    @pco_api = PCO::API.new(basic_auth_token: ENV["PCO_API_KEY"], basic_auth_secret: ENV["PCO_API_SECRET"])
+    def pco_api
+        @pco_api ||= PCO::API.new(basic_auth_token: credential("PCO_API_KEY"), basic_auth_secret: credential("PCO_API_SECRET"))
+    end
+
+    def credential(name)
+        value = ENV[name].to_s
+        raise "#{name} isn't set: run it under `secrets` (an unattended job reads Planning Center API from the Launch vault)" if value.empty?
+
+        value
+    end
 
     # Get the service type by name
     def find_service_type_by_name(name)
-        @pco_api.services.v2.service_types.get["data"].each do |service_type|
+        pco_api.services.v2.service_types.get["data"].each do |service_type|
             if service_type["attributes"]["name"] == name
                 return service_type
             end
@@ -24,7 +33,7 @@ module PCO
     def get_plan(service_type_id, page = 1, last = nil, res = [])
         warn "Getting plan page #{page}..."
         today = Date.today
-        plans = @pco_api.services.v2.service_types[service_type_id].plans.get(order: "-sort_date", per_page: 50, offset: (page - 1) * 50)["data"]
+        plans = pco_api.services.v2.service_types[service_type_id].plans.get(order: "-sort_date", per_page: 50, offset: (page - 1) * 50)["data"]
         plans.each do |plan|
             time_raw = plan["attributes"]["sort_date"]
             time = Time.parse(time_raw).to_i
@@ -39,8 +48,8 @@ module PCO
 
     # Get the title and author of a song
     def get_song_info(id, arrangement_id)
-        song = @pco_api.services.v2.songs[id].get["data"]
-        arrangement = @pco_api.services.v2.songs[song["id"]].arrangements[arrangement_id].get["data"]
+        song = pco_api.services.v2.songs[id].get["data"]
+        arrangement = pco_api.services.v2.songs[song["id"]].arrangements[arrangement_id].get["data"]
         arrangement_name = arrangement["attributes"]["name"]
         arrangement_name = arrangement_name.split(" - ").first
         author = arrangement_name.gsub("Arrangement", "").strip
@@ -58,7 +67,7 @@ module PCO
 
     # Items of a plan in order, with start offsets, song arrangements, keys and notes
     def plan_run_sheet(service_type_id, plan_id)
-        plan = @pco_api.services.v2.service_types[service_type_id].plans[plan_id]
+        plan = pco_api.services.v2.service_types[service_type_id].plans[plan_id]
         attrs = plan.get["data"]["attributes"]
         res = plan.items.get(per_page: 100, include: "song,arrangement,key,item_notes")
         included = (res["included"] || []).to_h { |inc| [[inc["type"], inc["id"]], inc["attributes"]] }
@@ -83,14 +92,14 @@ module PCO
     IN_SCOPE = ["Sunday AM Service", "Sunday PM Service", "Wednesday Service", "Special Events"]
 
     def upcoming(from, to, names = IN_SCOPE)
-        types = @pco_api.services.v2.service_types.get(per_page: 100)["data"].select { |type| names.include?(type["attributes"]["name"]) }
+        types = pco_api.services.v2.service_types.get(per_page: 100)["data"].select { |type| names.include?(type["attributes"]["name"]) }
         types.flat_map { |type| upcoming_plans(type, from, to) }.sort_by { |plan| plan[:service_at] }
     end
 
     # Execute methods on items in a plan
     def act_on_items(plan, song, header, generic)
         info "Getting items for plan #{plan['attributes']['sort_date']}..."
-        items = @pco_api.services.v2.service_types[plan["relationships"]["service_type"]["data"]["id"]].plans[plan["id"]].items.get(per_page: 50)["data"]
+        items = pco_api.services.v2.service_types[plan["relationships"]["service_type"]["data"]["id"]].plans[plan["id"]].items.get(per_page: 50)["data"]
         items.each do |item|
             position = item["attributes"]["service_position"]
             next unless position == "during"
@@ -111,7 +120,7 @@ module PCO
     private
 
     def upcoming_plans(type, from, to)
-        res = @pco_api.services.v2.service_types[type["id"]].plans.get(filter: "after,before", after: from.to_date.iso8601,
+        res = pco_api.services.v2.service_types[type["id"]].plans.get(filter: "after,before", after: from.to_date.iso8601,
             before: (to.to_date + 1).iso8601, order: "sort_date", per_page: 100, include: "plan_times")
         starts = (res["included"] || []).select { |inc| inc["attributes"]["time_type"] == "service" }
             .to_h { |inc| [inc["id"], Time.parse(inc["attributes"]["starts_at"])] }
@@ -175,7 +184,7 @@ module PCO
         end
         begin
             res.merge!(get_song_info(song_id, arrangement_id))
-            res[:arrangement_keys] = @pco_api.services.v2.songs[song_id].arrangements[arrangement_id].keys.get["data"].map { |k| k["attributes"]["starting_key"] }
+            res[:arrangement_keys] = pco_api.services.v2.songs[song_id].arrangements[arrangement_id].keys.get["data"].map { |k| k["attributes"]["starting_key"] }
         rescue => e
             warning " - Could not get arrangement #{arrangement_id} for song #{song_id}: #{e.message}"
         end

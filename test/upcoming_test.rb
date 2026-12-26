@@ -99,4 +99,17 @@ class UpcomingTest < Minitest::Test
         plans = PCO.upcoming(Time.parse("2026-12-20T17:00:00Z"), TO)
         refute_includes plans.map { |p| p[:plan_id] }, "10"
     end
+
+    def test_missing_credentials_name_the_variable_and_where_it_lives
+        PCO.instance_variable_set(:@pco_api, nil)
+        saved = ENV.to_h.slice("PCO_API_KEY", "PCO_API_SECRET")
+        ENV.delete("PCO_API_KEY")
+        ENV["PCO_API_SECRET"] = "x"
+        error = assert_raises(RuntimeError) { PCO.upcoming(FROM, TO) }
+        assert_includes error.message, "PCO_API_KEY isn't set"
+        assert_includes error.message, "Launch vault"
+    ensure
+        ENV.update(saved)
+        PCO.instance_variable_set(:@pco_api, nil)
+    end
 end
