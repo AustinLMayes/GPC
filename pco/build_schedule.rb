@@ -12,6 +12,8 @@ module BuildSchedule
         Fetch the week's Dropbox folder through the connector (read-only), run church-week-media, church-sermon-notes
         and church-plan-slots into a build spec, check it with `bin/outline`, then write it inside `bin/propres cycle`
         (`bin/theme set`, `bin/presentation write`, `bin/playlist write`) and finish with `bin/theme prune`.
+        Name the playlist after the date with church-plan-slots' `check.rb name --plan plan.json --day upcoming.json`
+        (`pco/upcoming.rb --days 3` saved beside the build), never after the plan's title.
         No Dropbox content means songs only. ProPresenter open means an `ax ask` to close it. Anything else you can't
         handle is an `ax ask` whose answer reruns the build and goes into the skill it belongs to.
     PROMPT
