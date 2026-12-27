@@ -1,0 +1,79 @@
+#!/usr/bin/env ruby
+
+require "optparse"
+require_relative "page6/lighting_pc"
+
+options = { dir: File.expand_path("~/Documents/onyx-live") }
+parser = OptionParser.new do |opts|
+    opts.banner = <<~USAGE
+        Usage: onyx-live cuelists           what's on now: cue, next cue and level
+               onyx-live watch              every change to that, until Ctrl-C
+               onyx-live show               every cuelist in the loaded show
+               onyx-live page N             a playback page with its macros
+               onyx-live macros [CUELIST]   every macro, or one cuelist's, by name or number
+               onyx-live manager COMMAND    #{Onyx::Live::Manager::READS.join(", ")}
+               onyx-live restore FILE       put a snapshot's page and macros back, with --yes
+
+        Everything but restore --yes only reads.
+
+    USAGE
+    opts.on("--json", "Print cuelists as JSON") { options[:json] = true }
+    opts.on("--dir DIR", "Where restore saves the page first (default #{options[:dir]})") { |v| options[:dir] = File.expand_path(v) }
+    opts.on("--yes", "Write to the live show") { options[:yes] = true }
+end
+parser.parse!
+command, target = ARGV
+abort parser.help unless %w[cuelists watch show macros].include?(command) || (%w[page manager restore].include?(command) && target)
+
+def print_macros(show, id, indent = "")
+    show.cues(id).reject { |cue| cue.macros.empty? }.each do |cue|
+        puts "#{indent}Q#{Onyx::Live::Show.number(cue.cue_id)} #{cue.cue_name}"
+        cue.parsed_macros.each { |macro| puts "#{indent}  #{macro.describe { |other| show.label(other) }}" }
+    end
+end
+
+def restore(file, options)
+    show = LightingPC.onyx.show
+    edit = Onyx::Live::Edit.restore(show, JSON.parse(File.read(file)))
+    return puts "No changes, the live show already matches" if edit.empty?
+    puts edit.stages.flat_map(&:first)
+    return puts "", "Dry run, nothing written. Add --yes to write it to the live show" unless options[:yes]
+    LightingPC.onyx.write(edit, dir: options[:dir]) { |path| puts "Saved #{path}, put it back with: onyx-live restore #{path} --yes" }
+    puts "Written and read back. Save the show on the console to keep it"
+end
+
+begin
+    case command
+    when "cuelists"
+        cuelists = LightingPC.onyx.cuelists
+        puts options[:json] ? JSON.pretty_generate(cuelists.map(&:to_h)) : cuelists
+    when "watch"
+        $stdout.sync = true
+        LightingPC.onyx.watch { |line| puts line }
+    when "show"
+        show = LightingPC.onyx.show
+        puts show.title, show.cuelists.map { |cuelist| "#{show.label(cuelist.cue_list_id)} (id #{cuelist.cue_list_id})" }
+    when "page"
+        show = LightingPC.onyx.show
+        puts "#{show.title}, page #{target}"
+        show.rows(target.to_i).sort.each do |x, id|
+            puts "x#{x} #{show.label(id)} (id #{id})"
+            print_macros(show, id, "  ")
+        end
+    when "macros"
+        show = LightingPC.onyx.show
+        ids = target.nil? ? show.cuelists.map(&:cue_list_id) : [show.find(target)]
+        ids.reject { |id| show.cues(id).all? { |cue| cue.macros.empty? } }.each do |id|
+            puts "#{show.label(id)} (id #{id})"
+            print_macros(show, id, "  ")
+        end
+    when "manager"
+        LightingPC.manager { |manager| puts manager.query(target) }
+    when "restore"
+        restore(target, options)
+    end
+rescue RuntimeError, Onyx::Live::Mismatch, IO::TimeoutError => e
+    abort e.message
+rescue Interrupt
+    exit 130
+end

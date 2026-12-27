@@ -33,3 +33,9 @@ It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one
 ./service-watch --dry-run
 ./service-watch --replay onyx-2026-12-27.log --replay propres-2026-12-27.log
 ```
+
+## Reading the live show
+
+`onyx-live` prints what Onyx is doing now: live cuelists, a page, macros, changes as they happen. Run it with no arguments for the list.
+
+Everything here talks to Onyx through the [onyx](https://github.com/AustinLMayes/Onyx) gem, 1.1 or later. The gem writes the PowerShell and reads the answers, and `page6/lighting_pc.rb` gets them to the lighting PC over SSH.

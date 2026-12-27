@@ -1,7 +1,7 @@
 require "onyx"
 require_relative "../macros"
 
-class Show
+class Show < Onyx::Live::Show
     PAGE = 6
     LAST_X = 20
     CUELIST_SETUP = 100
@@ -9,62 +9,32 @@ class Show
 
     RELEASE = /\ARELEASE IntList (\d+)\z/
 
-    attr_reader :data, :rows
-
     def self.releases(ids)
         ids.each_cons(2).reject { |before, id| before == id }.group_by(&:last).transform_values { |pairs| pairs.map(&:first).uniq }
     end
 
-    def initialize(data)
-        @data = data
-        @rows = data["MatrixV2"].map { |row| Onyx::Matrix.from_row(row) }.to_h { |m| [m.matrix_pos_x, m.matrix_cue_list_id] }
-        @cuelists = data["CueListsV3"].map { |row| Onyx::Cuelist.from_row(row) }.to_h { |c| [c.cue_list_id, c] }
-        @cues = data["CueValuesV3"].map { |row| Onyx::Cue.from_row(row) }.to_h { |c| [[c.cue_list_id, c.cue_id], c] }
+    def rows(page = PAGE)
+        super
     end
 
     def slots
         rows.except(LAST_X).sort.to_h
     end
 
-    def find(ident)
-        found = @cuelists.keys.select { |id| name(id) == ident || number(id) == ident }
-        raise "Cuelist not found: #{ident}" if found.empty?
-        raise "#{ident} is more than one cuelist, use a number: #{found.map { |id| number(id) }.join(", ")}" if found.size > 1
-        found.first
-    end
-
-    def exists?(id)
-        @cuelists.key?(id)
-    end
-
-    def name(id)
-        exists?(id) ? @cuelists[id].cue_list_name : "#{id} (deleted)"
-    end
-
-    def number(id)
-        raise "Cuelist #{id} isn't in the show" unless exists?(id)
-        format("%g", @cuelists[id].vis_cue_list_id / 10000.0)
+    def segments
+        rows.values.uniq.select { |id| segment_config?(id) }
     end
 
     def segment_config?(id)
-        @cues.key?([id, SEGMENT_CONFIG])
+        cue?(id, SEGMENT_CONFIG)
     end
 
-    def segment_row(id)
-        cue(id, SEGMENT_CONFIG).row
-    end
-
-    def macros(id)
-        lines(cue(id, SEGMENT_CONFIG))
+    def macros(id, cue_id = SEGMENT_CONFIG)
+        super
     end
 
     def selects_itself?(id)
-        lines(cue(id, CUELIST_SETUP)) == ["SELECT IntList #{id}", "SELECTMAIN IntList #{id}"]
-    end
-
-    def macros_match?(id, lines, exact: false)
-        return macros(id).sort == lines.sort if exact
-        [macros(id), lines].map { |l| l.reject { |line| dead_release?(line) }.sort }.uniq.size == 1
+        macros(id, CUELIST_SETUP) == [Onyx::Macro.select(id), Onyx::Macro.select_main(id)].map(&:to_s)
     end
 
     def stale_releases
@@ -73,23 +43,7 @@ class Show
         end.map { |_, (x, _)| x }
     end
 
-    def snapshot(ids)
-        ids = (ids + rows.values).uniq
-        data.merge(%w[CueListsV3 CueValuesV3].to_h { |table| [table, data[table].select { |row| ids.include?(row["CueListId"]) }] })
-    end
-
-    private
-
-    def lines(cue)
-        cue.macro_data.to_s.split("\n").map(&:strip)
-    end
-
-    def cue(id, cue_id)
-        @cues[[id, cue_id]] || raise("#{name(id)} has no cue #{cue_id / 10000.0}")
-    end
-
-    def dead_release?(line)
-        id = line[RELEASE, 1]
-        !id.nil? && !exists?(id.to_i)
+    def snapshot(ids, page = PAGE)
+        super
     end
 end

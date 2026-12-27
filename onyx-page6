@@ -1,6 +1,5 @@
 #!/usr/bin/env ruby
 
-require "fileutils"
 require "optparse"
 require_relative "page6/flow"
 require_relative "page6/lighting_pc"
@@ -47,12 +46,12 @@ end
 def print_releases(show, edit)
     show.slots.each do |x, id|
         puts "x#{x}".ljust(5) + "#{show.number(id)} #{show.name(id)}"
-        next puts "       no SEGMENT CONFIG cue, set its release by hand" unless edit.macros.key?(id)
-        before, after = [show.macros(id), edit.macros[id]].map do |lines|
+        next puts "       no SEGMENT CONFIG cue, set its release by hand" unless edit.segments.key?(id)
+        before, after = [show.macros(id), edit.segments[id]].map do |lines|
             names = lines.grep(Show::RELEASE).map { |line| show.name(line[/\d+/].to_i) }
             names.empty? ? "nothing" : names.join(", ")
         end
-        puts "       release #{before}#{" -> #{after}" if edit.changed_macros.key?(id)}"
+        puts "       release #{before}#{" -> #{after}" if edit.changed_segments.key?(id)}"
     end
 end
 
@@ -61,7 +60,7 @@ def print_changes(show, edit)
     puts "Changes"
     edit.removes.each { |x, id| puts "  - x#{x} #{show.name(id)}" }
     edit.adds.each { |x, id| puts "  + x#{x} #{show.name(id)}" }
-    edit.changed_macros.each do |id, lines|
+    edit.changed_segments.each do |id, lines|
         puts "  ~ #{show.name(id)}"
         [["-", show.macros(id) - lines], ["+", lines - show.macros(id)]].each do |sign, changed|
             changed.each { |line| puts "      #{sign} #{line} (#{show.name(line[/\d+/].to_i)})" }
@@ -69,26 +68,20 @@ def print_changes(show, edit)
     end
 end
 
-def save_snapshot(show, ids, dir)
-    FileUtils.mkdir_p(dir)
-    path = File.join(dir, "page6-#{Time.now.strftime("%Y-%m-%d-%H%M%S")}.json")
-    data = show.snapshot(ids)
-    File.write(path, JSON.pretty_generate(data))
-    File.write(path.sub(/json\z/, "ps1"), LightingPC.edit_script(Edit.restore(show, data).restore_lines))
+def print_snapshot(path)
     puts "Saved #{path}", "Put it back with: ./onyx-page6 restore #{path} --yes",
-         "Or without this tool: ssh #{LightingPC::HOST} \"#{LightingPC.command}\" < #{path.sub(/json\z/, "ps1")}"
-    path
+         "Or without this tool: ssh #{LightingPC::HOST} \"#{LightingPC.command}\" < #{Onyx::Live.undo_script(path)}"
 end
 
-def write(show, edit, options)
+def write(edit, options)
     return if edit.empty?
     return puts "", "Dry run, nothing written. Add --yes to write it to the live show" unless options[:yes]
     puts
-    path = save_snapshot(show, edit.ids, options[:dir])
+    saved = nil
     begin
-        LightingPC.apply(edit)
+        LightingPC.onyx.write(edit, dir: options[:dir]) { |path| print_snapshot(saved = path) }
     rescue StandardError => e
-        abort "Stopped: #{e.message}\nThe page may be half changed. Put it back with: ./onyx-page6 restore #{path} --yes"
+        abort "Stopped: #{e.message}\n#{saved.nil? ? "Nothing was written" : "The page may be half changed. Put it back with: ./onyx-page6 restore #{saved} --yes"}"
     end
     puts "Written and read back, every slot and macro matches. Save the show on the console to keep it"
 end
@@ -98,16 +91,15 @@ begin
     case command
     when "read"
         puts "#{show.data["show"]}, page #{Show::PAGE}"
-        ids = show.rows.values.uniq.select { |id| show.segment_config?(id) }
-        print_page(show, show.rows, ids.to_h { |id| [id, show.macros(id)] })
+        print_page(show, show.rows, show.segments.to_h { |id| [id, show.macros(id)] })
     when "snapshot"
-        save_snapshot(show, [], options[:dir])
+        print_snapshot(LightingPC.onyx.save_snapshot(Edit.restore(show, show.snapshot([])), options[:dir]))
     when "releases"
         edit = Edit.releases(show)
         puts "#{show.data["show"]}, page #{Show::PAGE}"
         print_releases(show, edit)
         puts "", "No changes, every slot already releases the one before it" if edit.empty?
-        write(show, edit, options)
+        write(edit, options)
     when "plan", "apply"
         require_relative "pco/pco"
         sheet = PCO.plan_run_sheet(PCO.find_service_type_by_name(options[:type])["id"], target)
@@ -120,11 +112,11 @@ begin
         week = Week.save(sheet, flow.slots)
         puts "Saved the song speeds for service-watch to #{week}" if week
         print_changes(show, edit)
-        write(show, edit, options) if command == "apply"
+        write(edit, options) if command == "apply"
     when "restore"
         edit = Edit.restore(show, JSON.parse(File.read(target)))
         print_changes(show, edit)
-        write(show, edit, options)
+        write(edit, options)
     end
 rescue RuntimeError => e
     abort e.message

@@ -125,7 +125,7 @@ class Page6Test < Minitest::Test
     def test_a_release_of_a_deleted_cuelist_is_not_a_change
         prayer = live.find("COLOR - Prayer Blue")
         assert_includes live.macros(prayer), "RELEASE IntList 134"
-        refute_includes edit(flow).changed_macros, prayer
+        refute_includes edit(flow).changed_segments, prayer
     end
 
     def test_stages_only_ever_send_the_three_edits
@@ -136,9 +136,9 @@ class Page6Test < Minitest::Test
     def test_verify_stops_on_the_first_difference
         change = edit(flow(songs: THIS_WEEK))
         change.verify(with_page(live, change.rows, flow(songs: THIS_WEEK).macros))
-        error = assert_raises(Edit::Mismatch) { change.verify(live) }
+        error = assert_raises(Onyx::Live::Mismatch) { change.verify(live) }
         assert_equal "x3 has nothing, expected Cyan/White", error.message
-        error = assert_raises(Edit::Mismatch) { change.verify(with_page(live, change.rows)) }
+        error = assert_raises(Onyx::Live::Mismatch) { change.verify(with_page(live, change.rows)) }
         assert_match(/\ACOLOR - Prelim Brand has /, error.message)
     end
 
@@ -149,7 +149,29 @@ class Page6Test < Minitest::Test
         change.verify(live)
         refute_empty change.stages
         assert_empty Edit.restore(live, live.snapshot([])).stages
-        assert_equal 20, change.restore_lines.grep(/Remove-Button/).size
+        assert_equal 20, change.undo_lines.grep(/Remove-Button/).size
+    end
+
+    def test_restore_refuses_another_page
+        assert_raises(RuntimeError) { Edit.restore(live, live.data.merge("page" => 9, "MatrixV2" => [])) }
+    end
+
+    def test_reads_a_page6_show_through_the_runner
+        LightingPC.stub(:run, JSON.generate(live.data)) do
+            assert_equal live.rows, LightingPC.read.rows
+            assert_empty LightingPC.read.stale_releases
+        end
+    end
+
+    def test_onyx_live_only_writes_with_yes
+        by_hand = File.join(__dir__, "fixtures", "page6-2026-12-27-by-hand.json")
+        out, saved = cli("restore", by_hand, tool: "onyx-live")
+        assert_match(/Dry run, nothing written/, out)
+        refute_match(/SENT/, out)
+        assert_empty saved
+        out, saved = cli("restore", by_hand, "--yes", tool: "onyx-live")
+        assert_match(/SENT/, out)
+        assert_equal %w[.json .ps1], saved
     end
 
     def test_restore_refuses_another_show
@@ -179,7 +201,7 @@ class Page6Test < Minitest::Test
 
     def test_releases_line_up_after_a_hand_edit
         change = Edit.releases(by_hand)
-        fixed = change.changed_macros.to_h { |id, lines| [by_hand.slots.key(id), lines.grep(Show::RELEASE).map { |line| by_hand.name(line[/\d+/].to_i) }] }
+        fixed = change.changed_segments.to_h { |id, lines| [by_hand.slots.key(id), lines.grep(Show::RELEASE).map { |line| by_hand.name(line[/\d+/].to_i) }] }
         assert_equal({
             3 => ["COLOR - 1 MIN Brand"], 4 => ["Yellow/Blue"], 5 => ["COLOR - Prelim Brand"], 6 => ["Orange/White"],
             7 => ["Cyan/Purple"], 8 => ["Magenta/White"], 9 => ["COLOR - Sermon Series"]
@@ -190,43 +212,43 @@ class Page6Test < Minitest::Test
     def test_releases_leave_everything_else_alone
         change = Edit.releases(by_hand)
         assert_equal by_hand.rows, change.rows
-        refute_includes change.macros, by_hand.find("POWER DOWN")
-        change.macros.each { |id, lines| assert_equal by_hand.macros(id).grep_v(Show::RELEASE), lines.grep_v(Show::RELEASE) }
+        refute_includes change.segments, by_hand.find("POWER DOWN")
+        change.segments.each { |id, lines| assert_equal by_hand.macros(id).grep_v(Show::RELEASE), lines.grep_v(Show::RELEASE) }
     end
 
     def test_the_first_slot_loses_its_release
         prex = by_hand.find("COLOR - PreX Brand")
         stale = with_page(by_hand, by_hand.rows, prex => by_hand.macros(prex) + ["RELEASE IntList 41"])
-        assert_equal by_hand.macros(prex), Edit.releases(stale).changed_macros[prex]
+        assert_equal by_hand.macros(prex), Edit.releases(stale).changed_segments[prex]
     end
 
     def test_releases_of_a_cuelist_in_two_slots
         prelim, sermon, yellow = ["COLOR - Prelim Brand", "COLOR - Sermon Series", "Yellow/Blue"].map { |name| by_hand.find(name) }
         page = with_page(by_hand, { 1 => yellow, 2 => prelim, 4 => sermon, 5 => prelim })
-        assert_equal ["RELEASE IntList #{yellow}", "RELEASE IntList #{sermon}"], Edit.releases(page).macros[prelim].grep(Show::RELEASE)
+        assert_equal ["RELEASE IntList #{yellow}", "RELEASE IntList #{sermon}"], Edit.releases(page).segments[prelim].grep(Show::RELEASE)
     end
 
     def test_releases_skip_a_slot_with_no_segment_config
         hype, prex = by_hand.find("HYPE"), by_hand.find("COLOR - PreX Brand")
         change = Edit.releases(with_page(by_hand, { 1 => hype, 2 => prex }))
-        assert_equal({ prex => ["RELEASE IntList #{hype}"] }, change.macros.transform_values { |lines| lines.grep(Show::RELEASE) })
+        assert_equal({ prex => ["RELEASE IntList #{hype}"] }, change.segments.transform_values { |lines| lines.grep(Show::RELEASE) })
     end
 
     def test_verify_wants_the_deleted_release_gone
         change = Edit.releases(by_hand)
         prayer = by_hand.find("COLOR - Prayer Blue")
-        change.verify(with_page(by_hand, by_hand.rows, change.macros))
-        still_there = with_page(by_hand, by_hand.rows, change.macros.except(prayer))
-        assert_match(/\ACOLOR - Prayer Blue has .*134/, assert_raises(Edit::Mismatch) { change.verify(still_there) }.message)
+        change.verify(with_page(by_hand, by_hand.rows, change.segments))
+        still_there = with_page(by_hand, by_hand.rows, change.segments.except(prayer))
+        assert_match(/\ACOLOR - Prayer Blue has .*134/, assert_raises(Onyx::Live::Mismatch) { change.verify(still_there) }.message)
     end
 
     def test_releases_write_then_match_and_restore
         change = Edit.releases(by_hand)
         on_fake_pc(by_hand) do |sent|
-            LightingPC.apply(change)
+            apply(change)
             assert_equal 7, sent.flatten.size
             assert_empty Edit.releases(LightingPC.read).stages
-            LightingPC.apply(Edit.restore(LightingPC.read, by_hand.snapshot(change.ids)))
+            apply(Edit.restore(LightingPC.read, by_hand.snapshot(change.ids)))
             assert_equal by_hand.macros(by_hand.find("Yellow/Blue")), LightingPC.read.macros(by_hand.find("Yellow/Blue"))
         end
     end
@@ -246,6 +268,7 @@ class Page6Test < Minitest::Test
         rows = show.rows.dup
         macros = {}
         sent = []
+        page = -> { with_page(show, rows, macros) }
         send_lines = lambda do |script|
             sent << script.lines.map(&:chomp).grep(/\A(Remove-Button|Add-Button|Set-Macro) \d/)
             sent.last.grep_v(ignore || /\A\z/).each do |line|
@@ -256,17 +279,22 @@ class Page6Test < Minitest::Test
                 end
             end
         end
-        LightingPC.stub(:run, send_lines) do
-            LightingPC.stub(:read, -> { with_page(show, rows, macros) }) do
-                LightingPC.stub(:sleep, nil) { yield sent }
-            end
+        runner = Object.new
+        runner.define_singleton_method(:run) do |script|
+            script.include?("CueValuesV3") ? JSON.generate(page.call.data) : send_lines.call(script)
         end
+        @onyx = Onyx::Live.new(runner)
+        LightingPC.stub(:read, page) { @onyx.stub(:sleep, nil) { yield sent } }
+    end
+
+    def apply(edit)
+        Dir.mktmpdir { |dir| @onyx.write(edit, dir: dir) }
     end
 
     def test_apply_removes_adds_then_sets_macros
         change = edit(flow("2026-12-20", songs: LAST_WEEK))
         on_fake_pc do |sent|
-            LightingPC.apply(change)
+            apply(change)
             assert_equal [["Remove-Button"], ["Add-Button"], ["Set-Macro"]], sent.map { |lines| lines.map { |line| line.split.first }.uniq }
         end
     end
@@ -275,21 +303,23 @@ class Page6Test < Minitest::Test
         change = edit(flow("2026-12-20", songs: LAST_WEEK))
         { /\ARemove-Button 6 8/ => 1, /\AAdd-Button 6 3 / => 2, /\ASet-Macro 72 / => 3 }.each do |ignore, stages|
             on_fake_pc(ignore: ignore) do |sent|
-                assert_raises(Edit::Mismatch) { LightingPC.apply(change) }
+                assert_raises(Onyx::Live::Mismatch) { apply(change) }
                 assert_equal stages, sent.size
             end
         end
     end
 
-    def cli(*args, page: "page6-2026-12-27-live")
+    def cli(*args, page: "page6-2026-12-27-live", tool: "onyx-page6")
         fake = <<~RUBY
             require "#{File.expand_path("../page6/lighting_pc", __dir__)}"
-            LightingPC.define_singleton_method(:read) { Show.new(JSON.parse(File.read("#{__dir__}/fixtures/#{page}.json"))) }
-            LightingPC.define_singleton_method(:run) { |_| raise "SENT" }
+            LightingPC.define_singleton_method(:run) do |script|
+                raise "SENT" unless script == Onyx::Live::Script.read_show
+                File.read("#{__dir__}/fixtures/#{page}.json")
+            end
         RUBY
         Dir.mktmpdir do |dir|
             File.write("#{dir}/fake.rb", fake)
-            out, = Open3.capture2e(RbConfig.ruby, "-r#{dir}/fake.rb", File.expand_path("../onyx-page6", __dir__), *args, "--dir", "#{dir}/snapshots")
+            out, = Open3.capture2e(RbConfig.ruby, "-r#{dir}/fake.rb", File.expand_path("../#{tool}", __dir__), *args, "--dir", "#{dir}/snapshots")
             [out, Dir.children(dir).include?("snapshots") ? Dir.children("#{dir}/snapshots").map { |f| File.extname(f) }.sort : []]
         end
     end

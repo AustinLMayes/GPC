@@ -1,47 +1,62 @@
-require "json"
 require "open3"
 require_relative "edit"
 
+# How we reach Onyx at GPC. What to say to it is in the onyx gem
 module LightingPC
     extend self
 
     HOST = "gpc-lighting"
-    EDIT_SCRIPT = File.expand_path("~/Projects/agent-skills/skills/church-onyx-lighting/edit-live-page.ps1")
+    JUMP = "gpc-cg2"
+    MANAGER = "192.168.7.84:2323"
     READ_STDIN = "$ErrorActionPreference='Stop'; Invoke-Expression ([Console]::In.ReadToEnd())"
 
+    def onyx
+        Onyx::Live.new(self)
+    end
+
     def read
-        Show.new(JSON.parse(run(File.read(File.join(__dir__, "read-show.ps1")))))
+        Show.new(onyx.show.data)
     end
 
-    def apply(edit)
-        edit.stages.each do |lines, check|
-            run(edit_script(lines))
-            read_back(&check)
+    def manager
+        IO.popen(["ssh", "-T", "-o", "ConnectTimeout=10", "-W", MANAGER, JUMP], "r+", err: File::NULL) do |io|
+            io.timeout = 15
+            yield Onyx::Live::Manager.new(io)
+        ensure
+            Process.kill("TERM", io.pid)
         end
-        read_back { |live| edit.verify(live) }
-    end
-
-    def edit_script(lines)
-        [File.read(EDIT_SCRIPT), *lines, ""].join("\n")
     end
 
     def command
         "powershell -NoProfile -EncodedCommand #{[READ_STDIN.encode("UTF-16LE")].pack("m0")}"
     end
 
-    private
-
-    def read_back(tries = 5)
-        yield read
-    rescue Edit::Mismatch
-        raise if (tries -= 1).zero?
-        sleep 1
-        retry
+    def run(script, &block)
+        return stream(script, &block) if block
+        out, err, status = Open3.capture3(*ssh, stdin_data: script)
+        raise "PowerShell on #{HOST} failed: #{errors(err)}" unless status.success?
+        out
     end
 
-    def run(script)
-        out, err, status = Open3.capture3("ssh", "-o", "ConnectTimeout=10", HOST, command, stdin_data: script)
-        raise "PowerShell on #{HOST} failed: #{err.lines.grep_v(/\A\*\* /).join}" unless status.success?
-        out
+    private
+
+    def stream(script)
+        Open3.popen3(*ssh("-o", "ServerAliveInterval=15")) do |stdin, out, err, process|
+            stdin.write(script)
+            stdin.close
+            errs = Thread.new { err.read }.tap { |thread| thread.report_on_exception = false }
+            out.each_line(chomp: true) { |line| yield line.scrub }
+            raise "Lost #{HOST}: #{errors(errs.value)}" unless process.value.success?
+        ensure
+            Process.kill("TERM", process.pid) if process.alive?
+        end
+    end
+
+    def ssh(*options)
+        ["ssh", "-T", "-o", "ConnectTimeout=10", *options, HOST, command]
+    end
+
+    def errors(text)
+        text.lines.grep_v(/\A\*\* /).join
     end
 end

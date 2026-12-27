@@ -55,43 +55,46 @@ module Macros
         end
         if ident.is_a?(Integer)
             if trigger
-                "SELECTMAIN IntList #{ident}\nTRIGGER IntList #{ident}Q#{cue}"
+                select_and_trigger(ident, cue)
             else
-                "SELECTMAIN IntList #{ident}"
+                Onyx::Macro.select_main(ident).to_s
             end
         else
             case ident.downcase
             when "none"
-                "SELECTMAIN IntList -2"
+                Onyx::Macro.select_main(Onyx::Macro::NONE).to_s
             else
                 cue_list_id = Onyx::Cuelist.find_one($client, cue_list_name: ident).cue_list_id
                 if trigger
-                    "SELECTMAIN IntList #{cue_list_id}\nTRIGGER IntList #{cue_list_id}Q#{cue}"
+                    select_and_trigger(cue_list_id, cue)
                 else
-                    "SELECTMAIN IntList #{cue_list_id}"
+                    Onyx::Macro.select_main(cue_list_id).to_s
                 end
             end
         end
     end
 
+    def select_and_trigger(id, cue)
+        [Onyx::Macro.select_main(id), Onyx::Macro.trigger(id, cue: cue)].join("\n")
+    end
+
     # Trigger a cuelist by name or ID
     def trigger(ident, cue: 1)
-        q = "Q#{cue}" unless cue.nil?
         if ident.to_i.to_s == ident
             ident = ident.to_i
         end
         if ident.is_a?(Integer)
-            "TRIGGER IntList #{ident}#{q}"
+            Onyx::Macro.trigger(ident, cue: cue).to_s
         else
             cue_list = Onyx::Cuelist.find_one($client, cue_list_name: ident)
             raise "Cuelist #{ident} not found" if cue_list.nil?
-            "TRIGGER IntList #{cue_list.cue_list_id}#{q}"
+            Onyx::Macro.trigger(cue_list.cue_list_id, cue: cue).to_s
         end
     end
 
     # Companion button by index
     def companion(cue)
-        "TRIGGER IntList 3155Q#{cue}"
+        Onyx::Macro.trigger(CueListIDs::COMPANION, cue: cue).to_s
     end
 
     # Release a cuelist by name or ID
@@ -100,19 +103,19 @@ module Macros
             ident = ident.to_i
         end
         if ident.is_a?(Integer)
-            "RELEASE IntList #{ident}"
+            Onyx::Macro.release(ident).to_s
         else
             case ident.downcase
             when "this"
-                "REL THIS CUELIST"
+                Onyx::Macro.release_self.to_s
             else
                 if ident.include?(":")
                     start, stop = ident.split(":").map(&:strip)
-                    "REL CUELISTS #{start} TO #{stop} Time Default"
+                    Onyx::Macro.release_range(start, stop).to_s
                 else
                     cl = Onyx::Cuelist.find_one($client, cue_list_name: ident)
                     raise "Cuelist #{ident} not found" if cl.nil?
-                    "RELEASE IntList #{cl.cue_list_id}"
+                    Onyx::Macro.release(cl.cue_list_id).to_s
                 end
             end
         end
@@ -120,7 +123,7 @@ module Macros
 
     # Reset timecode
     def reset_timecode
-        "TIMECODE Reset"
+        Onyx::Macro.reset_timecode.to_s
     end
 
     # Parse the ruby object from a service.json file
