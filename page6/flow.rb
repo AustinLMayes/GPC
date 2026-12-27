@@ -78,7 +78,7 @@ class Flow
     end
 
     def kind(item)
-        return :song if item[:item_type] == "song"
+        return :song if item[:item_type] == "song" || item[:title].match?(/\bworship song\b/i)
         return :video if item[:item_type] == "media" || item[:title].match?(/\bvideos?\b/i)
         item[:title].match?(/\bsermon\b/i) ? :sermon : :prelim
     end

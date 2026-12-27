@@ -108,6 +108,17 @@ class Page6Test < Minitest::Test
         assert_equal [[11], { 20 => power_down }], [change.removes.keys, change.adds]
     end
 
+    def test_placeholder_songs_leave_blank_slots
+        plan = [
+            { title: "Opening Worship Song", item_type: "item", service_position: "during" },
+            { title: "Welcome", item_type: "item", service_position: "during" },
+            { title: "Worship Song 1", item_type: "item", service_position: "during" },
+            { title: "Worship Song 2", item_type: "item", service_position: "during" },
+            { title: "Sermon", item_type: "item", service_position: "during" }
+        ]
+        assert_equal 3, Flow.new(live, plan).slots.count(&:song?)
+    end
+
     def test_too_many_slots_never_reach_power_down
         songs = Array.new(16) { |i| { title: "Song #{i}", item_type: "song", service_position: "during" } }
         assert_raises(RuntimeError) { Flow.new(live, songs + items("2026-12-27").last(1)) }
