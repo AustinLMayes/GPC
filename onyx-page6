@@ -17,7 +17,7 @@ parser = OptionParser.new do |opts|
                onyx-page6 desktop
 
         releases points each slot's release at the slot before it and leaves x1 alone, for after someone fills slots by hand.
-        desktop puts releases on the lighting PC's desktop to double-click, with an undo. Run it again after a gem change.
+        desktop puts releases on the lighting PC's desktop to double-click, with an undo, a hotkey and Start menu entries. Run it again after a gem change.
         plan and apply read Planning Center, so run them under `secrets`. Nothing is written to the show without --yes.
 
     USAGE
@@ -59,8 +59,10 @@ def print_releases(show, edit)
 end
 
 def install_desktop(dir)
-    LightingPC.install_desktop(dir)
-    puts "On the desktop of #{LightingPC::HOST}, and in #{dir}", "What Fix Page #{Show::PAGE} Releases shows there, answering N:", ""
+    shortcuts = LightingPC.install_desktop(dir)
+    puts "On the desktop of #{LightingPC::HOST}, and in #{dir}", "", shortcuts, ""
+    puts "To pin one, on #{LightingPC::HOST} right-click it in the Start menu > More > Pin to taskbar", ""
+    puts "What Fix Page #{Show::PAGE} Releases shows there, answering N:", ""
     puts LightingPC.try_desktop
 end
 

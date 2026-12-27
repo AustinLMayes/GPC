@@ -9,6 +9,14 @@ module LightingPC
     JUMP = "gpc-cg2"
     MANAGER = "192.168.7.84:2323"
     READ_STDIN = "$ErrorActionPreference='Stop'; Invoke-Expression ([Console]::In.ReadToEnd())"
+    FAILED = "FAILED "
+    ON_DESKTOP = <<~PS
+        $out = try { & {
+        %s
+        } | Out-String -Width 500 } catch { "#{FAILED}$_" }
+        [IO.File]::WriteAllText("$PSScriptRoot\\out.tmp", $out)
+        Move-Item "$PSScriptRoot\\out.tmp" "$PSScriptRoot\\out.txt"
+    PS
 
     def onyx
         Onyx::Live.new(self)
@@ -33,13 +41,39 @@ module LightingPC
 
     def install_desktop(dir)
         desktop.save(dir)
-        out, status = Open3.capture2e("scp", "-q", "-r", "-o", "ConnectTimeout=10", *desktop.files.keys.map { |name| File.join(dir, name[%r{\A[^/]+}]) }, "#{HOST}:Desktop/")
+        out, status = Open3.capture2e("scp", "-q", "-r", "-o", "ConnectTimeout=10", *desktop.files.keys.map { |name| File.join(dir, name[%r{\A[^/]+}]) }.uniq, "#{HOST}:Desktop/")
         raise "Couldn't copy to #{HOST}: #{errors(out)}" unless status.success?
+        run_on_desktop(desktop.shortcuts)
     end
 
     # Runs the launcher that's on the desktop and answers its question with N
     def try_desktop
         run("'n' | cmd /c \"$HOME\\Desktop\\#{desktop.files.keys.first}\"")
+    end
+
+    # Runs in the session someone is logged in to, without a window. SSH gets a session of its own that Explorer doesn't listen to
+    def run_on_desktop(script)
+        out = run(<<~PS)
+            $dir = Join-Path $env:LOCALAPPDATA "Temp\\gpc-$(New-Guid)"
+            [void](New-Item -ItemType Directory $dir)
+            $script = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('#{[ON_DESKTOP % script].pack("m0")}'))
+            [IO.File]::WriteAllText("$dir\\run.ps1", $script)
+            $action = New-ScheduledTaskAction -Execute conhost.exe -Argument "--headless powershell -NoProfile -ExecutionPolicy Bypass -File `"$dir\\run.ps1`""
+            $user = New-ScheduledTaskPrincipal -UserId (whoami) -LogonType Interactive -RunLevel Limited
+            $task = Split-Path $dir -Leaf
+            try {
+              [void](Register-ScheduledTask -TaskName $task -Action $action -Principal $user)
+              Start-ScheduledTask $task
+              for ($try = 0; $try -lt 60 -and !(Test-Path "$dir\\out.txt"); $try++) { Start-Sleep -Milliseconds 500 }
+              if (!(Test-Path "$dir\\out.txt")) { throw 'Nothing ran on the desktop, is anyone logged in?' }
+              [IO.File]::ReadAllText("$dir\\out.txt")
+            } finally {
+              Unregister-ScheduledTask $task -Confirm:$false
+              Remove-Item $dir -Recurse -Force
+            }
+        PS
+        raise "On the desktop of #{HOST}: #{out.strip.delete_prefix(FAILED)}" if out.start_with?(FAILED)
+        out
     end
 
     def command

@@ -23,7 +23,7 @@ secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
 
 `plan` writes nothing to the show. `apply`, `releases` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.
 
-`desktop` puts `Fix Page 6 Releases` and `Undo Page 6 Fix` on the lighting PC's desktop, which do what `releases` does with nothing else installed or connected. It then runs the fix there and answers N, so nothing is written. Install the gem and run it again to update them.
+`desktop` puts `Fix Page 6 Releases` and `Undo Page 6 Fix` on the lighting PC's desktop, which do what `releases` does with nothing else installed or connected. Shortcuts to both go on the desktop and in the Start menu, with Ctrl+Alt+F for the fix and Ctrl+Alt+U for the undo. It then runs the fix there and answers N, so nothing is written. Install the gem and run it again to update them.
 
 ## Service watch
 

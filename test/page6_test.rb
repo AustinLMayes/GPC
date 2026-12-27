@@ -282,12 +282,23 @@ class Page6Test < Minitest::Test
         sent = []
         copy = ->(*args) { sent << args and ["", Struct.new(:success?).new(true)] }
         Dir.mktmpdir do |dir|
-            Open3.stub(:capture2e, copy) { LightingPC.install_desktop(dir) }
+            made = Open3.stub(:capture2e, copy) { LightingPC.stub(:run_on_desktop, ->(script) { script }) { LightingPC.install_desktop(dir) } }
+            assert_equal LightingPC.desktop.shortcuts, made
             assert_equal ["Fix Page 6 Releases.cmd", "Undo Page 6 Fix.cmd", "Page 6 Files"].map { |name| File.join(dir, name) } + ["gpc-lighting:Desktop/"], sent.first.last(4)
             assert_equal ["Fix Page 6 Releases.cmd", "Page 6 Files", "Undo Page 6 Fix.cmd"], Dir.children(dir).sort
             assert_match(/^try \{ Update-Releases 6 200 20 /, File.read(File.join(dir, "Page 6 Files", "releases.ps1")))
         end
         LightingPC.stub(:run, ->(script) { script }) { assert_equal "'n' | cmd /c \"$HOME\\Desktop\\Fix Page 6 Releases.cmd\"", LightingPC.try_desktop }
+    end
+
+    def test_run_on_desktop_says_what_went_wrong_there
+        sent = nil
+        reply = ->(text) { ->(script) { sent = script and text } }
+        LightingPC.stub(:run, reply["made\n"]) { assert_equal "made\n", LightingPC.run_on_desktop("'100% it''s fine'") }
+        assert_includes sent[/FromBase64String\('(.*?)'\)/, 1].unpack1("m"), "\n'100% it''s fine'\n"
+        LightingPC.stub(:run, reply["FAILED fix.ico is missing"]) do
+            assert_equal "On the desktop of gpc-lighting: fix.ico is missing", assert_raises(RuntimeError) { LightingPC.run_on_desktop("") }.message
+        end
     end
 
     def on_fake_pc(show = live, ignore: nil)
