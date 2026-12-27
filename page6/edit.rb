@@ -12,7 +12,7 @@ class Edit < Onyx::Live::Edit
     def self.releases(show)
         ids = show.slots.values
         before = Show.releases(ids)
-        macros = ids.uniq.select { |id| show.segment_config?(id) }.to_h do |id|
+        macros = ids.uniq.drop(1).select { |id| show.segment_config?(id) }.to_h do |id|
             [id, show.macros(id).grep_v(Show::RELEASE) + before.fetch(id, []).map { |other| Macros.release(other) }]
         end
         new(show, show.rows, macros, exact: true)

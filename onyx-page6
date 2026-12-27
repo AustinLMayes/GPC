@@ -16,7 +16,7 @@ parser = OptionParser.new do |opts|
                onyx-page6 restore FILE --yes
                onyx-page6 desktop
 
-        releases points each slot's release at the slot before it, for after someone fills slots by hand.
+        releases points each slot's release at the slot before it and leaves x1 alone, for after someone fills slots by hand.
         desktop puts releases on the lighting PC's desktop to double-click, with an undo. Run it again after a gem change.
         plan and apply read Planning Center, so run them under `secrets`. Nothing is written to the show without --yes.
 
@@ -48,6 +48,7 @@ end
 def print_releases(show, edit)
     show.slots.each do |x, id|
         puts "x#{x}".ljust(5) + "#{show.number(id)} #{show.name(id)}"
+        next puts "       left alone" if id == show.slots.values.first
         next puts "       no SEGMENT CONFIG cue, set its release by hand" unless edit.segments.key?(id)
         before, after = [show.macros(id), edit.segments[id]].map do |lines|
             names = lines.grep(Show::RELEASE).map { |line| show.name(line[/\d+/].to_i) }

@@ -216,10 +216,13 @@ class Page6Test < Minitest::Test
         change.segments.each { |id, lines| assert_equal by_hand.macros(id).grep_v(Show::RELEASE), lines.grep_v(Show::RELEASE) }
     end
 
-    def test_the_first_slot_loses_its_release
-        prex = by_hand.find("COLOR - PreX Brand")
-        stale = with_page(by_hand, by_hand.rows, prex => by_hand.macros(prex) + ["RELEASE IntList 41"])
-        assert_equal by_hand.macros(prex), Edit.releases(stale).changed_segments[prex]
+    def test_releases_leave_the_first_slot_alone
+        prex, one_min = by_hand.slots.values.first(2)
+        extra = with_page(by_hand, by_hand.rows, prex => by_hand.macros(prex) + ["RELEASE IntList 41", "RELEASE IntList 72"])
+        change = Edit.releases(extra)
+        refute_includes change.segments, prex
+        assert_equal ["RELEASE IntList #{prex}"], change.segments[one_min].grep(Show::RELEASE)
+        assert_equal Edit.releases(by_hand).changed_segments, change.changed_segments
     end
 
     def test_releases_of_a_cuelist_in_two_slots
