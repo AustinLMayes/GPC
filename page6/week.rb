@@ -7,7 +7,7 @@ class Week
     DIR = File.expand_path("~/.local/state/gpc/weeks")
     LONGEST_SERVICE = 3 * 3600
 
-    attr_reader :starts_at, :speeds
+    attr_reader :starts_at, :speeds, :ends_at
 
     def self.save(sheet, slots, dir = DIR)
         speeds = slots.select(&:song?).to_h { |slot| [slot.title, slot.speed] }
@@ -24,13 +24,15 @@ class Week
         weeks.select { |week| week.starts_at.to_date == now.to_date && now < week.ends_at }.min_by(&:starts_at)
     end
 
-    def initialize(starts_at, speeds = {})
-        @starts_at = starts_at
-        @speeds = speeds
+    def self.speeds(plan_id, dir = DIR)
+        path = File.join(dir, "#{plan_id}.json")
+        File.exist?(path) ? JSON.parse(File.read(path))["speeds"] : {}
     end
 
-    def ends_at
-        starts_at + LONGEST_SERVICE
+    def initialize(starts_at, speeds = {}, ends_at = starts_at + LONGEST_SERVICE)
+        @starts_at = starts_at
+        @speeds = speeds
+        @ends_at = ends_at
     end
 
     def song(document)

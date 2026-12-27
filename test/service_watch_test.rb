@@ -151,6 +151,8 @@ class ServiceWatchTest < Minitest::Test
             assert_equal [START, "slow"], [week.starts_at, week.speeds["Always On Time"]]
             assert_equal "Thats My King", week.song("That's My King - CeCe Winans")
             assert_nil Week.find(at("13:30"), dir)
+            assert_equal week.speeds, Week.speeds("86380456", dir)
+            assert_empty Week.speeds("1", dir)
         end
     end
 

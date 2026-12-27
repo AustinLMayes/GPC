@@ -36,18 +36,18 @@ module BuildSchedule
         at, on = start.strftime("%H:%M"), start.strftime("%Y-%m-%d")
         argv = ["ax", "job", "add", "--slug", slug(plan), "--title", "CG 2 build: #{service}", "--repo", "GPC",
                 "--at", at, "--on", on, "--window", "any", "--once", "--body-file", "-"]
-        { plan_id: plan[:plan_id], slug: slug(plan), at: at, on: on, argv: argv, prompt: prompt }
+        { action: "add", plan_id: plan[:plan_id], slug: slug(plan), at: at, on: on, argv: argv, prompt: prompt }
     end
 
-    def add(builds, run = method(:ax))
-        builds.map do |b|
-            added, output = run.call(b[:argv], b[:prompt])
-            b.except(:argv, :prompt).merge(added: added, output: output)
+    def apply(jobs, run = method(:ax))
+        jobs.map do |job|
+            ok, output = run.call(job[:argv], job[:prompt])
+            job.except(:argv, :prompt).merge(ok: ok, output: output)
         end
     end
 
     def ax(argv, prompt)
-        out, status = Open3.capture2e(*argv, stdin_data: prompt)
+        out, status = Open3.capture2e(*argv, stdin_data: prompt.to_s)
         [status.success?, out.lines.reject { |l| l.start_with?("Ignoring ") }.join.strip]
     end
 end

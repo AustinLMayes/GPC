@@ -46,15 +46,15 @@ class BuildScheduleTest < Minitest::Test
         assert_equal "CG 2 build: Special Events 2026-12-23", build[:argv][build[:argv].index("--title") + 1]
     end
 
-    def test_add_runs_each_with_its_prompt_on_stdin_and_carries_on_past_a_refusal
+    def test_apply_runs_each_with_its_prompt_on_stdin_and_carries_on_past_a_refusal
         seen = []
         run = lambda do |argv, prompt|
             seen << [argv[4], prompt]
             argv[4] == "cg2-build-11" ? [false, "already scheduled"] : [true, "added"]
         end
         builds = BuildSchedule.missing([SUNDAY, CANDLELIGHT], [])
-        results = BuildSchedule.add(builds, run)
+        results = BuildSchedule.apply(builds, run)
         assert_equal builds.map { |b| [b[:slug], b[:prompt]] }, seen
-        assert_equal [[false, "already scheduled"], [true, "added"]], results.map { |r| [r[:added], r[:output]] }
+        assert_equal [[false, "already scheduled"], [true, "added"]], results.map { |r| [r[:ok], r[:output]] }
     end
 end

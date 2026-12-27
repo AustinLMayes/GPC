@@ -13,24 +13,27 @@ PAGE_EVERY = 5 * 60
 options = { dir: File.expand_path("~/.local/state/gpc/watch"), replay: [] }
 OptionParser.new do |opts|
     opts.banner = <<~USAGE
-        Usage: service-watch [--dry-run] [--at HH:MM]
+        Usage: service-watch [--dry-run] [--at HH:MM] [--until HH:MM] [--plan ID]
                service-watch --replay onyx-DATE.log --replay propres-DATE.log [--at HH:MM]
 
-        Watches a service read-only and sends each departure from the plan through ax tell. Stops 3 hours after the start.
-        Song speeds come from the last onyx-page6 plan or apply given --song.
+        Watches a service read-only and sends each departure from the plan through ax tell. pco/schedule_builds.rb
+        schedules one for each service. Song speeds come from the last onyx-page6 plan or apply given --song.
 
     USAGE
     opts.on("--dry-run", "Print alerts instead of sending them") { options[:dry_run] = true }
     opts.on("--at HH:MM", "When the service starts (default from the plan onyx-page6 last saved, else 10:00)") { |v| options[:at] = v }
+    opts.on("--until HH:MM", "When to stop (default 3 hours after the start). Takes a date too") { |v| options[:until] = v }
+    opts.on("--plan ID", "Use the song speeds saved for this Planning Center plan") { |v| options[:plan] = v }
     opts.on("--dir DIR", "Where logs go (default #{options[:dir]})") { |v| options[:dir] = File.expand_path(v) }
     opts.on("--replay FILE", "Run a saved log through the rules and print what it would send. Repeatable") { |v| options[:replay] << v }
 end.parse!
 
-def find_week(now, at)
-    week = Week.find(now)
-    start = Time.parse(at || "10:00", now)
-    return Week.new(start) if week.nil?
-    at.nil? ? week : Week.new(start, week.speeds)
+def find_week(now, options)
+    week = Week.find(now) unless options[:plan]
+    start = options[:at] || week.nil? ? Time.parse(options[:at] || "10:00", now) : week.starts_at
+    speeds = options[:plan] ? Week.speeds(options[:plan]) : week&.speeds
+    stop = options[:until] ? Time.parse(options[:until], now) : start + Week::LONGEST_SERVICE
+    Week.new(start, speeds || {}, stop)
 end
 
 def describe(week)
@@ -43,7 +46,7 @@ def print_alert(alert)
     puts "#{alert.at.strftime("%H:%M:%S")} ALERT #{alert.what}"
 end
 
-def replay(files, at)
+def replay(files, options)
     events = files.flat_map do |file|
         source, date = File.basename(file).match(/\A(\w+)-(\d{4}-\d\d-\d\d)/)&.captures
         abort "#{file} isn't named like onyx-2026-12-27.log" if date.nil?
@@ -51,7 +54,7 @@ def replay(files, at)
     end
     events = events.each_with_index.sort_by { |event, i| [event.first, i] }.map(&:first)
     abort "Nothing to replay" if events.empty?
-    week = find_week(events.first.first, at)
+    week = find_week(events.first.first, options)
     describe(week)
     rules = Rules.new(week)
     alerts = events.flat_map { |event| rules.event(*event) } + rules.tick(events.last.first + 60)
@@ -96,11 +99,11 @@ end
 
 $stdout.sync = true
 if options[:replay].any?
-    replay(options[:replay], options[:at])
+    replay(options[:replay], options)
     exit
 end
 
-week = find_week(Time.now, options[:at])
+week = find_week(Time.now, options)
 describe(week)
 abort "That service is already over" if Time.now > week.ends_at
 FileUtils.mkdir_p(options[:dir])
@@ -113,7 +116,15 @@ threads.each { |thread| thread.abort_on_exception = true }
 %w[INT TERM].each { |signal| trap(signal) { Thread.main.raise(Interrupt) } }
 rules = Rules.new(week)
 sending = []
+told = 0
+tell = lambda do |what|
+    puts "#{Time.now.strftime("%H:%M:%S")} #{what}"
+    sending << Thread.new { send_alert(what) } unless options[:dry_run]
+end
 puts "Watching until #{week.ends_at.strftime("%H:%M")}, logs in #{options[:dir]}. Ctrl-C stops it"
+unchecked = " No song speeds were saved for it, so those aren't checked" if week.speeds.empty?
+tell.call("Service watch is on for #{week.starts_at.strftime("%A %H:%M")} until #{week.ends_at.strftime("%H:%M")}.#{unchecked}")
+ending = "crashed"
 
 begin
     while Time.now < week.ends_at
@@ -127,13 +138,16 @@ begin
                  else rules.event(now, source, item)
                  end
         alerts.each do |alert|
-            print_alert(alert)
             logs[:alerts].puts("#{alert.at.strftime("%H:%M:%S")} #{alert.what}")
-            sending << Thread.new { send_alert(alert.what) } unless options[:dry_run]
+            tell.call(alert.what)
+            told += 1
         end
     end
+    ending = "is off"
 rescue Interrupt
-    puts "Stopped"
+    ending = "was stopped early"
+ensure
+    tell.call("Service watch #{ending}. Alerts: #{told}")
+    sending.each(&:join)
+    threads.each(&:kill).each(&:join)
 end
-threads.each(&:kill).each(&:join)
-sending.each(&:join)

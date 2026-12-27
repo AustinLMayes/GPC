@@ -27,6 +27,8 @@ secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
 
 `service-watch` reads the lighting PC, both ProPresenters, Companion and Unity during a service and sends an alert through `ax tell` when something departs from the plan. It only reads. Song speeds are the ones `onyx-page6 plan` or `apply` was last given with `--song`.
 
+It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one run per service from Planning Center, from rehearsal (or 90 minutes before) to an hour after the end, and moves it when the plan moves. `--only watches` leaves out the CG 2 builds.
+
 ```bash
 ./service-watch --dry-run
 ./service-watch --replay onyx-2026-12-27.log --replay propres-2026-12-27.log

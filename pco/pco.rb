@@ -122,11 +122,12 @@ module PCO
     def upcoming_plans(type, from, to)
         res = pco_api.services.v2.service_types[type["id"]].plans.get(filter: "after,before", after: from.to_date.iso8601,
             before: (to.to_date + 1).iso8601, order: "sort_date", per_page: 100, include: "plan_times")
-        starts = (res["included"] || []).select { |inc| inc["attributes"]["time_type"] == "service" }
-            .to_h { |inc| [inc["id"], Time.parse(inc["attributes"]["starts_at"])] }
+        times = (res["included"] || []).to_h { |inc| [inc["id"], inc["attributes"]] }
         res["data"].filter_map do |plan|
             attrs = plan["attributes"]
-            service_at = plan.dig("relationships", "plan_times", "data").to_a.filter_map { |ref| starts[ref["id"]] }.min
+            plan_times = plan.dig("relationships", "plan_times", "data").to_a.filter_map { |ref| times[ref["id"]] }.group_by { |time| time["time_type"] }
+            services = plan_times.fetch("service", [])
+            service_at = services.map { |time| starts_at(time) }.min
             if service_at.nil?
                 warning "#{type["attributes"]["name"]} plan #{plan["id"]} (#{attrs["sort_date"]}) has no service time"
                 next
@@ -138,10 +139,25 @@ module PCO
                 service_type: type["attributes"]["name"],
                 date: attrs["sort_date"][0, 10],
                 service_at: service_at.utc.iso8601,
+                rehearsal_at: rehearsal_at(plan_times.fetch("rehearsal", []), service_at)&.utc&.iso8601,
+                ends_at: ends_at(services, service_at, attrs["total_length"]).utc.iso8601,
                 title: attrs["title"],
                 series_title: attrs["series_title"]
             }
         end
+    end
+
+    def starts_at(time) = Time.parse(time["starts_at"])
+
+    def same_day?(time, other) = time.getlocal.to_date == other.getlocal.to_date
+
+    def rehearsal_at(rehearsals, service_at)
+        rehearsals.map { |time| starts_at(time) }.select { |at| at < service_at && same_day?(at, service_at) }.min
+    end
+
+    def ends_at(services, service_at, length)
+        services.select { |time| same_day?(starts_at(time), service_at) }
+            .map { |time| time["ends_at"] ? Time.parse(time["ends_at"]) : starts_at(time) + length.to_i }.max
     end
 
     def run_sheet_item(item, included, offset)
