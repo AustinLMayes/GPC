@@ -9,3 +9,14 @@ General order of operations:
 4. rake save_show - Creates a massive SQL export of the show file that can be imported into the Onyx database.
 
 **Note:** This is a work in progress and will need modifications to work with your specific use case. Use this as a starting point and modify as needed. I may make this more generic in the future, but for now it is very specific to my needs.
+
+
+## Page 6
+
+`onyx-page6` builds the service flow on playback page 6 of the live show from a Planning Center plan, while Onyx runs. Run it with no arguments for the options.
+
+```bash
+secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
+```
+
+`plan` only prints. `apply` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.

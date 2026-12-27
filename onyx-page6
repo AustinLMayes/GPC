@@ -1,0 +1,108 @@
+#!/usr/bin/env ruby
+
+require "fileutils"
+require "optparse"
+require_relative "page6/flow"
+require_relative "page6/lighting_pc"
+
+options = { type: "Sunday AM Service", songs: {}, after: {}, dir: File.expand_path("~/Documents/onyx-page6") }
+parser = OptionParser.new do |opts|
+    opts.banner = <<~USAGE
+        Usage: onyx-page6 read
+               onyx-page6 snapshot
+               onyx-page6 plan PLAN_ID [--song "Name=Palette:fast|med|slow"] [--after "Name=Other Song"]
+               onyx-page6 apply PLAN_ID [same options as plan] --yes
+               onyx-page6 restore FILE --yes
+
+        plan and apply read Planning Center, so run them under `secrets`. Nothing is written to the show without --yes.
+
+    USAGE
+    opts.on("--song NAME=LOOK", "Fill a song's slot, palette by name or number. Repeatable") { |v| options[:songs].store(*v.split("=", 2)) }
+    opts.on("--after NAME=OTHER", "Put a song after another one, whatever the plan says. Repeatable") { |v| options[:after].store(*v.split("=", 2)) }
+    opts.on("--type NAME", "Service type of the plan (default #{options[:type]})") { |v| options[:type] = v }
+    opts.on("--dir DIR", "Where snapshots go (default #{options[:dir]})") { |v| options[:dir] = File.expand_path(v) }
+    opts.on("--yes", "Write to the live show") { options[:yes] = true }
+end
+parser.parse!
+command, target = ARGV
+abort parser.help unless %w[read snapshot].include?(command) || (%w[plan apply restore].include?(command) && target)
+
+def print_page(show, rows, macros, titles = {})
+    last = (rows.keys + titles.keys - [Show::LAST_X]).max.to_i
+    [*1..last, Show::LAST_X].each do |x|
+        id = rows[x]
+        title = " (#{titles[x]})" if titles[x]
+        next puts "x#{x}".ljust(5) + "blank#{title}" if id.nil?
+        puts "x#{x}".ljust(5) + "#{show.number(id)} #{show.name(id)}#{title}"
+        next unless macros.key?(id)
+        macros[id].group_by { |line| line.split.first.downcase }.each do |verb, lines|
+            puts "       #{verb} #{lines.map { |line| show.name(line[/\d+/].to_i) }.join(", ")}"
+        end
+    end
+end
+
+def print_changes(show, edit)
+    return puts "No changes, the live page already matches" if edit.empty?
+    puts "Changes"
+    edit.removes.each { |x, id| puts "  - x#{x} #{show.name(id)}" }
+    edit.adds.each { |x, id| puts "  + x#{x} #{show.name(id)}" }
+    edit.changed_macros.each do |id, lines|
+        puts "  ~ #{show.name(id)}"
+        [["-", show.macros(id) - lines], ["+", lines - show.macros(id)]].each do |sign, changed|
+            changed.each { |line| puts "      #{sign} #{line} (#{show.name(line[/\d+/].to_i)})" }
+        end
+    end
+end
+
+def save_snapshot(show, ids, dir)
+    FileUtils.mkdir_p(dir)
+    path = File.join(dir, "page6-#{Time.now.strftime("%Y-%m-%d-%H%M%S")}.json")
+    data = show.snapshot(ids)
+    File.write(path, JSON.pretty_generate(data))
+    File.write(path.sub(/json\z/, "ps1"), LightingPC.edit_script(Edit.restore(show, data).restore_lines))
+    puts "Saved #{path}", "Put it back with: ./onyx-page6 restore #{path} --yes",
+         "Or without this tool: ssh #{LightingPC::HOST} \"#{LightingPC.command}\" < #{path.sub(/json\z/, "ps1")}"
+    path
+end
+
+def write(show, edit, options)
+    return if edit.empty?
+    return puts "", "Dry run, nothing written. Add --yes to write it to the live show" unless options[:yes]
+    puts
+    path = save_snapshot(show, edit.ids, options[:dir])
+    begin
+        LightingPC.apply(edit)
+    rescue StandardError => e
+        abort "Stopped: #{e.message}\nThe page may be half changed. Put it back with: ./onyx-page6 restore #{path} --yes"
+    end
+    puts "Written and read back, every slot and macro matches. Save the show on the console to keep it"
+end
+
+begin
+    show = LightingPC.read
+    case command
+    when "read"
+        puts "#{show.data["show"]}, page #{Show::PAGE}"
+        ids = show.rows.values.uniq.select { |id| show.segment_config?(id) }
+        print_page(show, show.rows, ids.to_h { |id| [id, show.macros(id)] })
+    when "snapshot"
+        save_snapshot(show, [], options[:dir])
+    when "plan", "apply"
+        require_relative "pco/pco"
+        sheet = PCO.plan_run_sheet(PCO.find_service_type_by_name(options[:type])["id"], target)
+        flow = Flow.new(show, sheet[:items], songs: options[:songs], after: options[:after])
+        edit = Edit.new(show, flow.rows, flow.macros)
+        puts "#{sheet[:dates]} (plan #{sheet[:id]}) on #{show.data["show"]}, page #{Show::PAGE}"
+        print_page(show, flow.rows, flow.macros, flow.slots.each.with_index(1).to_h { |slot, x| [x, slot.title] }.compact)
+        puts
+        flow.warnings.each { |line| puts "Warning: #{line}" }
+        print_changes(show, edit)
+        write(show, edit, options) if command == "apply"
+    when "restore"
+        edit = Edit.restore(show, JSON.parse(File.read(target)))
+        print_changes(show, edit)
+        write(show, edit, options)
+    end
+rescue RuntimeError => e
+    abort e.message
+end

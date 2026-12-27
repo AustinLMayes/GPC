@@ -1,0 +1,20 @@
+{
+  "items": [
+    {"title":"PRESERVICE","item_type":"header","service_position":"during"},
+    {"title":"PreService Meeting","item_type":"item","service_position":"pre"},
+    {"title":"PreService Experience","item_type":"item","service_position":"pre"},
+    {"title":"Opening Worship Song","item_type":"header","service_position":"during"},
+    {"title":"Thats My King","item_type":"song","service_position":"during"},
+    {"title":"Preliminaries","item_type":"header","service_position":"during"},
+    {"title":"Welcome","item_type":"item","service_position":"during"},
+    {"title":"Announcements","item_type":"item","service_position":"during"},
+    {"title":"Offering","item_type":"item","service_position":"during"},
+    {"title":"Corporate Worship","item_type":"header","service_position":"during"},
+    {"title":"Call To Worship","item_type":"item","service_position":"during"},
+    {"title":"Battle Belongs","item_type":"song","service_position":"during"},
+    {"title":"All My Worship","item_type":"song","service_position":"during"},
+    {"title":"Always On Time","item_type":"song","service_position":"during"},
+    {"title":"Sermon","item_type":"header","service_position":"during"},
+    {"title":"Sermon","item_type":"item","service_position":"during"}
+  ]
+}

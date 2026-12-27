@@ -76,15 +76,16 @@ module Macros
 
     # Trigger a cuelist by name or ID
     def trigger(ident, cue: 1)
+        q = "Q#{cue}" unless cue.nil?
         if ident.to_i.to_s == ident
             ident = ident.to_i
         end
         if ident.is_a?(Integer)
-            "TRIGGER IntList #{ident}Q#{cue}"
+            "TRIGGER IntList #{ident}#{q}"
         else
             cue_list = Onyx::Cuelist.find_one($client, cue_list_name: ident)
             raise "Cuelist #{ident} not found" if cue_list.nil?
-            "TRIGGER IntList #{cue_list.cue_list_id}Q#{cue}"
+            "TRIGGER IntList #{cue_list.cue_list_id}#{q}"
         end
     end
 

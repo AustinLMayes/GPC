@@ -1,0 +1,26 @@
+{
+  "items": [
+    {"title":"PRESERVICE","item_type":"header","service_position":"during"},
+    {"title":"PreService Meeting","item_type":"item","service_position":"pre"},
+    {"title":"PreService Experience","item_type":"item","service_position":"pre"},
+    {"title":"Opening Worship Song","item_type":"header","service_position":"during"},
+    {"title":"Heaven","item_type":"song","service_position":"during"},
+    {"title":"Preliminaries","item_type":"header","service_position":"during"},
+    {"title":"Welcome","item_type":"item","service_position":"during"},
+    {"title":"Happy Birthday","item_type":"item","service_position":"during"},
+    {"title":"Announcement and CFC Video","item_type":"item","service_position":"during"},
+    {"title":"Children's Dismissal","item_type":"item","service_position":"during"},
+    {"title":"Corporate Worship","item_type":"header","service_position":"during"},
+    {"title":"Call To Worship","item_type":"item","service_position":"during"},
+    {"title":"Ask Me Why","item_type":"song","service_position":"during"},
+    {"title":"I Know A Name","item_type":"song","service_position":"during"},
+    {"title":"What A God","item_type":"song","service_position":"during"},
+    {"title":"Sermon","item_type":"header","service_position":"during"},
+    {"title":"Sermon","item_type":"item","service_position":"during"},
+    {"title":"Christmas for Christ Offering","item_type":"item","service_position":"during"},
+    {"title":"O Come Let Us Adore Him","item_type":"song","service_position":"during"},
+    {"title":"The Blessing","item_type":"song","service_position":"during"},
+    {"title":"Make Room","item_type":"song","service_position":"during"},
+    {"title":"Gratitude","item_type":"song","service_position":"during"}
+  ]
+}
