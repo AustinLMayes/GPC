@@ -27,7 +27,7 @@ secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
 
 ## Service watch
 
-`service-watch` reads the lighting PC, both ProPresenters, Companion and Unity during a service and sends an alert through `ax tell` when something departs from the plan. It only reads. Song speeds are the ones `onyx-page6 plan` or `apply` was last given with `--song`.
+`service-watch` reads the lighting PC, both ProPresenters, Companion, Unity, the ATEM and the Wing during a service and sends an alert through `ax tell` when something departs from the plan. It only reads. Song speeds are the ones `onyx-page6 plan` or `apply` was last given with `--song`.
 
 It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one run per service from Planning Center, from rehearsal (or 90 minutes before) to an hour after the end, and moves it when the plan moves. `--only watches` leaves out the CG 2 builds.
 
@@ -35,6 +35,10 @@ It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one
 ./service-watch --dry-run
 ./service-watch --replay onyx-2026-12-27.log --replay propres-2026-12-27.log
 ```
+
+`watch/atem.rb` and `watch/wing.rb` run on CG 2 with the Ruby that comes with macOS, so keep them working on 2.6. The ATEM one asks for the audio meters and sends nothing else. The Wing one polls, because the desk has one subscription and taking it would cut off whoever holds it. `--silence` and `--stream-input` tune the check for a silent stream.
+
+`test/fixtures/atem-1me4k-v8.2.txt` is a capture of a real switcher from [sofie-atem-connection](https://github.com/Sofie-Automation/sofie-atem-connection), MIT, copyright its authors.
 
 ## Reading the live show
 

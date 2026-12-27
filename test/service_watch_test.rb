@@ -51,6 +51,28 @@ class ServiceWatchTest < Minitest::Test
         onyx("09:00:00.0", "HOUSE - Fast Song") + propres("09:00:00", LYRICS)
     end
 
+    def atem(clock, text)
+        [[at(clock), :atem, "#{clock} #{text}"]]
+    end
+
+    def wing(clock, text)
+        [[at(clock), :wing, "#{clock} #{text}"]]
+    end
+
+    def last_week
+        %i[atem wing].flat_map do |source|
+            File.readlines("#{FIXTURES}/#{source}-2026-12-20.txt", chomp: true).map { |line| [at(line.split.first), source, line] }
+        end
+    end
+
+    def told_in_order(lines)
+        told(lines.each_with_index.sort_by { |line, i| [line.first, i] }.map(&:first)) - [["10:40:10", :scripture]]
+    end
+
+    def called
+        baseline + onyx("10:04:12.0", "SEG - Prelim") + onyx("10:12:55.0", "SEG - Fast Song") + onyx("10:39:10.0", "SEG - Sermon") + onyx("11:39:30.0", "SEG - PostX")
+    end
+
     def show(name)
         Show.new(JSON.parse(File.read("#{FIXTURES}/#{name}.json")))
     end
@@ -121,6 +143,71 @@ class ServiceWatchTest < Minitest::Test
         assert_equal [["10:07:10", :hand_set]], told(baseline + lost + back + onyx("10:07:00.0", "HOUSE - Slow Song"))
     end
 
+    def test_the_2026_12_20_service_is_clean
+        assert_empty told_in_order(last_week + called)
+    end
+
+    def test_sides_left_on_program_are_told_at_the_welcome_and_the_sermon
+        lines = last_week.reject { |_, _, line| line.include?("aux3 8") }
+        assert_equal [["10:05:12", :sides], ["10:40:10", :sides]], told_in_order(lines + called)
+    end
+
+    def test_sides_are_only_checked_in_december_and_at_the_first_prelim
+        program = atem("09:00:00", "aux3 10010 PGM")
+        later = onyx("10:05:00.0", "SEG - Prelim") + onyx("10:05:30.0", "SEG - Fast Song") + onyx("10:20:00.0", "SEG - Prelim")
+        assert_empty told(baseline + program + later)
+        january = (program + onyx("10:05:00.0", "SEG - Prelim")).map { |time, *rest| [time + 7 * 86_400, *rest] }
+        rules = Rules.new(Week.new(START + 7 * 86_400))
+        assert_empty january.flat_map { |line| rules.event(*line) } + rules.tick(at("13:00") + 7 * 86_400)
+    end
+
+    def test_a_muted_lav_and_open_groups_are_told_at_the_sermon
+        lines = last_week.reject { |_, _, line| line.match?(/ch 33 .* off|dca 6 VOX mute on|mgrp 1 BAND mute on/) }
+        assert_equal [["10:39:30", :lav], ["10:40:10", :groups]], told_in_order(lines + called)
+        words = alerts((lines + called).sort_by(&:first)).map(&:what).grep(/VOX|LAV/)
+        assert_equal ["The sermon is up but LAV 1 is muted. Fix: unmute LAV 1 on the Wing", "The sermon is up with VOX and BAND still open. Fix: mute VOX and BAND on the Wing"], words
+    end
+
+    def test_nothing_is_judged_on_a_desk_that_went_away
+        lost = [[at("10:30:00"), :wing, "10:30:00 lost"]]
+        lines = last_week.select { |time, source| source == :atem || time < at("10:00") }
+        assert_equal [["10:31:00", :wing]], told_in_order(lines + lost + called)
+    end
+
+    def test_a_desk_or_switcher_that_is_off_is_told_only_when_the_service_is_near
+        off = %i[atem wing].flat_map { |source| [[at("08:15:00"), source, "08:15:00 lost"]] }
+        assert_equal [["09:55:00", :atem], ["09:55:00", :wing]], told(baseline + off)
+        assert_empty told(baseline + off + atem("09:30:00", "connected") + wing("09:30:00", "connected"))
+        assert_empty told(baseline + onyx("11:40:00.0", "SEG - PostX") + [[at("11:50:00"), :atem, "11:50:00 lost"]])
+    end
+
+    def test_a_silent_atem_is_told_after_twenty_seconds_and_again_after_sound_comes_back
+        loud = atem("09:58:00", "audio program -20.1 wing -21.0")
+        quiet = %w[10:10:00 10:10:05 10:10:25 10:10:30].flat_map { |clock| atem(clock, "audio program -120.0 wing -120.0") }
+        assert_equal [["10:10:20", :silent]], told(baseline + loud + quiet)
+        again = atem("10:12:00", "audio program -18.0 wing -19.0") + atem("10:15:00", "audio program -61.0 wing -20.0")
+        assert_equal [["10:10:20", :silent], ["10:15:20", :silent]], told(baseline + loud + quiet + again)
+        assert_match(/Wing feed is reaching it/, alerts(baseline + loud + quiet + again).last.what)
+    end
+
+    def test_a_short_gap_and_a_quiet_rehearsal_have_no_silence_alert
+        loud = ->(clock) { atem(clock, "audio program -20.1 wing -21.0") }
+        quiet = ->(clock) { atem(clock, "audio program -70.0 wing -70.0") }
+        assert_empty told(baseline + loud["10:10:00"] + quiet["10:10:05"] + quiet["10:10:20"] + loud["10:10:24"])
+        assert_empty told(baseline + loud["09:10:00"] + quiet["09:20:00"] + quiet["09:21:00"])
+    end
+
+    def test_no_sound_when_the_watcher_starts_is_told_once
+        quiet = %w[08:15:00 08:15:05 08:15:25 08:16:00 08:30:00].flat_map { |clock| atem(clock, "audio program -120.0 wing -120.0") }
+        assert_equal [["08:15:20", :no_sound]], told(quiet)
+        assert_equal [["08:15:20", :no_sound], ["09:58:20", :silent]], told(quiet + atem("09:58:00", "audio program -120.0 wing none"))
+    end
+
+    def test_levels_that_never_arrive_are_told_once
+        lines = %w[09:00:00 09:00:05 09:01:05 09:10:00].flat_map { |clock| atem(clock, "audio unreadable") }
+        assert_equal [["09:01:00", :unreadable]], told(lines)
+    end
+
     def test_stale_releases_are_told_once_before_the_service
         ran = show("page6-2026-12-27-by-hand")
         assert_equal [3, 4, 5, 6, 7, 8], ran.stale_releases
@@ -136,7 +223,11 @@ class ServiceWatchTest < Minitest::Test
     end
 
     def test_every_alert_reads_aloud_and_has_a_fix
-        words = alerts(service, BY_HAND).map(&:what) + Rules::LOST.values
+        silent = atem("08:15:00", "audio program -120.0 wing -20.0") + atem("09:58:00", "audio program -120.0 wing none") + atem("10:01:00", "audio unreadable")
+        desk = wing("09:00:00", "ch 33 LAV 1 mute on") + wing("09:00:00", "dca 6 VOX mute off") + wing("09:00:00", "mgrp 2 VOX mute off")
+        watched = alerts(baseline + silent + desk + atem("10:02:00", "aux3 10010 PGM") + called)
+        assert_equal %i[groups lav no_sound scripture sides silent unreadable], watched.map(&:rule).uniq.sort
+        words = (alerts(service, BY_HAND) + watched).map(&:what) + Rules::LOST.values
         words.each { |what| assert_match(/\A[A-Za-z0-9 ,.']+\. Fix: [A-Za-z0-9 ]+\z/, what) }
     end
 

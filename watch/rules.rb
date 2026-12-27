@@ -8,7 +8,16 @@ class Rules
     SPEED_WAIT = 20
     HAND_WAIT = 10
     LOST_WAIT = 60
+    SIDES_WAIT = 60
+    LAV_WAIT = 20
+    GROUPS_WAIT = 60
+    SILENT_WAIT = 20
     SAME_MOMENT = 2
+    SILENCE = -50.0
+
+    CG_INPUTS = [8, 10]
+    LAV = "ch 33"
+    GROUPS = { "VOX" => ["dca 6", "mgrp 2"], "BAND" => ["dca 7", "mgrp 1"] }
 
     HOUSES = { "HOUSE - Fast Song" => "fast", "HOUSE - Mid Song" => "med", "HOUSE - Slow Song" => "slow" }
     SPEEDS = Flow::SPEEDS.invert
@@ -16,11 +25,16 @@ class Rules
     LOST = {
         onyx: "The service watcher can't see the lights. Fix: check the lighting PC is on and Onyx is running",
         propres: "The service watcher can't see ProPresenter or Companion. Fix: check CG 2 is on and online",
-        page: "The service watcher can't read lighting page 6. Fix: check the lighting PC is on and Onyx is running"
+        page: "The service watcher can't read lighting page 6. Fix: check the lighting PC is on and Onyx is running",
+        atem: "The service watcher can't see the ATEM. Fix: check the ATEM is on and online",
+        wing: "The service watcher can't see the Wing. Fix: check the Wing is on and online"
     }
+    OFF_BEFORE_SERVICE = %i[atem wing]
 
-    def initialize(week)
+    def initialize(week, silence = SILENCE)
         @week = week
+        @silence = silence
+        @mutes = {}
         @waiting = {}
         @baseline = {}
         @told = {}
@@ -36,6 +50,8 @@ class Rules
         else
             onyx(at, stamp, text) if source == :onyx
             propres(at, text) if source == :propres
+            atem(at, text) if source == :atem
+            wing(text) if source == :wing
         end
         alerts + tick(at)
     end
@@ -75,9 +91,20 @@ class Rules
         @told.delete(source)
     end
 
+    def forget(source)
+        @mutes.clear if source == :wing
+        return if source != :atem
+        @sides = nil
+        %i[silent no_sound unreadable].each { |rule| @waiting.delete(rule) }
+    end
+
     def lost(at, source)
+        forget(source)
         return if @told[source] || @waiting.key?(source) || !LOST.key?(source)
-        wait(source, at + LOST_WAIT) do
+        due = at + LOST_WAIT
+        due = [due, @week.starts_at - LEAD].max if OFF_BEFORE_SERVICE.include?(source)
+        wait(source, due) do
+            next if OFF_BEFORE_SERVICE.include?(source) && !live?(due)
             @told[source] = true
             LOST[source]
         end
@@ -97,7 +124,21 @@ class Rules
         @seg_at = at
         @waiting.delete(:hand_set)
         check_speed(at)
-        check_scripture(at) if name == "SEG - Sermon"
+        welcome(at) if name == "SEG - Prelim"
+        sermon(at) if name == "SEG - Sermon"
+    end
+
+    def welcome(at)
+        return if @welcomed || !live?(at)
+        @welcomed = true
+        check_sides(at, "welcome")
+    end
+
+    def sermon(at)
+        check_scripture(at)
+        check_sides(at, "sermon")
+        check_lav(at)
+        check_groups(at)
     end
 
     def house(at, name)
@@ -114,6 +155,52 @@ class Rules
         return if @companion != "down" || @told[:companion]
         @told[:companion] = true
         wait(:companion, at) { "Lighting pressed a Companion button but Companion isn't running on CG 2. Fix: open Companion on CG 2" }
+    end
+
+    def atem(at, text)
+        case text
+        when /\Aaux3 (\d+)/ then @sides = $1.to_i
+        when /\Aaudio program (\S+) wing (\S+)/ then sound(at, $1.to_f, $2)
+        when "audio unreadable" then unreadable(at)
+        end
+    end
+
+    def wing(text)
+        strip, state = text.match(/\A((?:ch|dca|mgrp) \d+) .* ?mute (on|off)\z/)&.captures
+        @mutes[strip] = state == "on" if strip
+    end
+
+    def sound(at, program, feed)
+        @waiting.delete(:unreadable)
+        @feed = feed
+        return heard_sound if program >= @silence
+        return check_sound(at, :silent) if live?(at)
+        check_sound(at, :no_sound) unless @sound_checked
+    end
+
+    def heard_sound
+        @sound_checked = true
+        @waiting.delete(:silent)
+        @waiting.delete(:no_sound)
+        @told.delete(:silent)
+    end
+
+    def check_sound(at, rule)
+        return if @told[rule] || @waiting.key?(rule)
+        wait(rule, at + SILENT_WAIT) do
+            next if rule == :silent && !live?(at + SILENT_WAIT)
+            @told[rule] = true
+            next "The ATEM has no program sound, but the Wing feed is reaching it. Fix: check the ATEM audio mixer" if @feed != "none" && @feed.to_f >= @silence
+            "The ATEM has no program sound, so the stream is silent. Fix: check the Wing ATEM matrix and the audio interface"
+        end
+    end
+
+    def unreadable(at)
+        return if @told[:unreadable] || @waiting.key?(:unreadable)
+        wait(:unreadable, at + LOST_WAIT) do
+            @told[:unreadable] = true
+            "The service watcher can't read the ATEM sound levels. Fix: listen to the stream yourself"
+        end
     end
 
     def propres(at, text)
@@ -157,6 +244,36 @@ class Rules
             @told[:scripture] = true
             next "The sermon is up but the watcher can't read the CG 2 look. Fix: check CG 2 is on the Scripture look" if @look.nil?
             "The sermon is up but CG 2 is on the #{@look.capitalize} look. Fix: set the Scripture look on CG 2"
+        end
+    end
+
+    def check_sermon(at, rule, delay)
+        return if !live?(at) || @told[rule]
+        wait(rule, at + delay) do
+            next if @seg != "SEG - Sermon"
+            what = yield
+            @told[rule] = true if what
+            what
+        end
+    end
+
+    def check_sides(at, part)
+        return if at.month != 12 || !live?(at)
+        segment = @seg
+        wait(:sides, at + SIDES_WAIT) do
+            next if @seg != segment || @sides.nil? || CG_INPUTS.include?(@sides)
+            "The #{part} is up but the side screens aren't on CG. Fix: run the CG 1 to sides macro on the ATEM"
+        end
+    end
+
+    def check_lav(at)
+        check_sermon(at, :lav, LAV_WAIT) { "The sermon is up but LAV 1 is muted. Fix: unmute LAV 1 on the Wing" if @mutes[LAV] }
+    end
+
+    def check_groups(at)
+        check_sermon(at, :groups, GROUPS_WAIT) do
+            open = GROUPS.select { |_, strips| strips.all? { |strip| @mutes[strip] == false } }.keys.join(" and ")
+            "The sermon is up with #{open} still open. Fix: mute #{open} on the Wing" unless open.empty?
         end
     end
 

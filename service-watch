@@ -10,7 +10,9 @@ require_relative "watch/feed"
 require_relative "watch/rules"
 
 PAGE_EVERY = 5 * 60
-options = { dir: File.expand_path("~/.local/state/gpc/watch"), replay: [] }
+ATEM = "192.168.7.63"
+WING = "192.168.7.82"
+options = { dir: File.expand_path("~/.local/state/gpc/watch"), replay: [], silence: Rules::SILENCE, stream_input: 1001 }
 OptionParser.new do |opts|
     opts.banner = <<~USAGE
         Usage: service-watch [--dry-run] [--at HH:MM] [--until HH:MM] [--plan ID]
@@ -24,6 +26,8 @@ OptionParser.new do |opts|
     opts.on("--at HH:MM", "When the service starts (default from the plan onyx-page6 last saved, else 10:00)") { |v| options[:at] = v }
     opts.on("--until HH:MM", "When to stop (default 3 hours after the start). Takes a date too") { |v| options[:until] = v }
     opts.on("--plan ID", "Use the song speeds saved for this Planning Center plan") { |v| options[:plan] = v }
+    opts.on("--silence DB", Float, "Program sound under this on the ATEM is silence (default #{options[:silence]})") { |v| options[:silence] = v }
+    opts.on("--stream-input N", Integer, "ATEM audio input the Wing comes in on (default #{options[:stream_input]}, analog in)") { |v| options[:stream_input] = v }
     opts.on("--dir DIR", "Where logs go (default #{options[:dir]})") { |v| options[:dir] = File.expand_path(v) }
     opts.on("--replay FILE", "Run a saved log through the rules and print what it would send. Repeatable") { |v| options[:replay] << v }
 end.parse!
@@ -56,7 +60,7 @@ def replay(files, options)
     abort "Nothing to replay" if events.empty?
     week = find_week(events.first.first, options)
     describe(week)
-    rules = Rules.new(week)
+    rules = Rules.new(week, options[:silence])
     alerts = events.flat_map { |event| rules.event(*event) } + rules.tick(events.last.first + 60)
     alerts.each { |alert| print_alert(alert) }
     puts "#{alerts.size} alerts"
@@ -72,14 +76,16 @@ def send_alert(what)
     puts "NOT SENT: #{what}"
 end
 
-def feeds(sink)
+def feeds(sink, stream_input)
     folder = File.join(__dir__, "watch")
     cg1 = Open3.capture2("ssh", "-T", "-G", "gpc-cg1").first[/^hostname (\S+)/, 1]
     ssh = %w[ssh -T -o ConnectTimeout=10 -o BatchMode=yes]
     [
         Feed.new(:onyx, [*ssh, LightingPC::HOST, LightingPC.command], File.read("#{folder}/onyx.ps1"), &sink),
         Feed.new(:propres, [*ssh, "gpc-cg2", "zsh -s"], "CG1=#{cg1}\n" + File.read("#{folder}/propres.sh"), &sink),
-        Feed.new(:unity, [*ssh, "gpc-signage", "bash -s"], File.read("#{folder}/unity.sh"), &sink)
+        Feed.new(:unity, [*ssh, "gpc-signage", "bash -s"], File.read("#{folder}/unity.sh"), &sink),
+        Feed.new(:atem, [*ssh, "gpc-cg2", "/usr/bin/ruby - #{ATEM} 9910 #{stream_input}"], File.read("#{folder}/atem.rb"), &sink),
+        Feed.new(:wing, [*ssh, "gpc-cg2", "/usr/bin/ruby - #{WING} 2223"], File.read("#{folder}/wing.rb"), &sink)
     ]
 end
 
@@ -111,10 +117,10 @@ date = Time.now.strftime("%F")
 logs = Hash.new { |all, source| all[source] = File.open(File.join(options[:dir], "#{source}-#{date}.log"), "a").tap { |log| log.sync = true } }
 queue = Queue.new
 sink = ->(source, line) { queue << [source, line] }
-threads = feeds(sink).map { |feed| Thread.new { feed.run } } << Thread.new { watch_page(queue, sink, week.starts_at) }
+threads = feeds(sink, options[:stream_input]).map { |feed| Thread.new { feed.run } } << Thread.new { watch_page(queue, sink, week.starts_at) }
 threads.each { |thread| thread.abort_on_exception = true }
 %w[INT TERM].each { |signal| trap(signal) { Thread.main.raise(Interrupt) } }
-rules = Rules.new(week)
+rules = Rules.new(week, options[:silence])
 sending = []
 told = 0
 tell = lambda do |what|

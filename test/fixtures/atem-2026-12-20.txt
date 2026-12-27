@@ -1,0 +1,13 @@
+09:46:43 me1 pgm 8 CG1
+09:46:43 me1 pvw 2 Cam2
+09:46:43 aux3 10010 PGM
+10:00:01 me1 pgm 1 Cam1
+10:04:09 me1 pgm 2 Cam2
+10:04:20 aux3 8 CG1
+10:09:42 me1 pgm 8 CG1
+10:09:52 aux3 10010 PGM
+10:12:59 me1 pgm 2 Cam2
+10:39:13 me1 pgm 1 Cam1
+10:39:35 aux3 8 CG1
+11:38:42 aux3 10010 PGM
+11:39:30 me1 pgm 8 CG1
