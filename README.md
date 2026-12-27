@@ -23,6 +23,8 @@ secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
 
 `plan` writes nothing to the show. `apply`, `releases` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.
 
+`desktop` puts `Fix Page 6 Releases` and `Undo Page 6 Fix` on the lighting PC's desktop, which do what `releases` does with nothing else installed or connected. It then runs the fix there and answers N, so nothing is written. Install the gem and run it again to update them.
+
 ## Service watch
 
 `service-watch` reads the lighting PC, both ProPresenters, Companion and Unity during a service and sends an alert through `ax tell` when something departs from the plan. It only reads. Song speeds are the ones `onyx-page6 plan` or `apply` was last given with `--song`.
@@ -38,4 +40,4 @@ It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one
 
 `onyx-live` prints what Onyx is doing now: live cuelists, a page, macros, changes as they happen. Run it with no arguments for the list.
 
-Everything here talks to Onyx through the [onyx](https://github.com/AustinLMayes/Onyx) gem, 1.1 or later. The gem writes the PowerShell and reads the answers, and `page6/lighting_pc.rb` gets them to the lighting PC over SSH.
+Everything here talks to Onyx through the [onyx](https://github.com/AustinLMayes/Onyx) gem, 1.3 or later. The gem writes the PowerShell and reads the answers, and `page6/lighting_pc.rb` gets them to the lighting PC over SSH.

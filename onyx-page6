@@ -14,8 +14,10 @@ parser = OptionParser.new do |opts|
                onyx-page6 apply PLAN_ID [same options as plan] --yes
                onyx-page6 releases [--yes]
                onyx-page6 restore FILE --yes
+               onyx-page6 desktop
 
         releases points each slot's release at the slot before it, for after someone fills slots by hand.
+        desktop puts releases on the lighting PC's desktop to double-click, with an undo. Run it again after a gem change.
         plan and apply read Planning Center, so run them under `secrets`. Nothing is written to the show without --yes.
 
     USAGE
@@ -27,7 +29,7 @@ parser = OptionParser.new do |opts|
 end
 parser.parse!
 command, target = ARGV
-abort parser.help unless %w[read snapshot releases].include?(command) || (%w[plan apply restore].include?(command) && target)
+abort parser.help unless %w[read snapshot releases desktop].include?(command) || (%w[plan apply restore].include?(command) && target)
 
 def print_page(show, rows, macros, titles = {})
     last = (rows.keys + titles.keys - [Show::LAST_X]).max.to_i
@@ -53,6 +55,12 @@ def print_releases(show, edit)
         end
         puts "       release #{before}#{" -> #{after}" if edit.changed_segments.key?(id)}"
     end
+end
+
+def install_desktop(dir)
+    LightingPC.install_desktop(dir)
+    puts "On the desktop of #{LightingPC::HOST}, and in #{dir}", "What Fix Page #{Show::PAGE} Releases shows there, answering N:", ""
+    puts LightingPC.try_desktop
 end
 
 def print_changes(show, edit)
@@ -87,6 +95,10 @@ def write(edit, options)
 end
 
 begin
+    if command == "desktop"
+        install_desktop(File.join(options[:dir], "desktop"))
+        exit
+    end
     show = LightingPC.read
     case command
     when "read"

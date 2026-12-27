@@ -264,6 +264,18 @@ class Page6Test < Minitest::Test
         assert_equal %w[.json .ps1], saved
     end
 
+    def test_desktop_is_copied_then_tried_with_an_n
+        sent = []
+        copy = ->(*args) { sent << args and ["", Struct.new(:success?).new(true)] }
+        Dir.mktmpdir do |dir|
+            Open3.stub(:capture2e, copy) { LightingPC.install_desktop(dir) }
+            assert_equal ["Fix Page 6 Releases.cmd", "Undo Page 6 Fix.cmd", "Page 6 Files"].map { |name| File.join(dir, name) } + ["gpc-lighting:Desktop/"], sent.first.last(4)
+            assert_equal ["Fix Page 6 Releases.cmd", "Page 6 Files", "Undo Page 6 Fix.cmd"], Dir.children(dir).sort
+            assert_match(/^try \{ Update-Releases 6 200 20 /, File.read(File.join(dir, "Page 6 Files", "releases.ps1")))
+        end
+        LightingPC.stub(:run, ->(script) { script }) { assert_equal "'n' | cmd /c \"$HOME\\Desktop\\Fix Page 6 Releases.cmd\"", LightingPC.try_desktop }
+    end
+
     def on_fake_pc(show = live, ignore: nil)
         rows = show.rows.dup
         macros = {}

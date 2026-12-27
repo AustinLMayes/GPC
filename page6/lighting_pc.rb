@@ -27,6 +27,21 @@ module LightingPC
         end
     end
 
+    def desktop
+        Onyx::Live::Desktop.new(page: Show::PAGE, cue: Show::SEGMENT_CONFIG, last: Show::LAST_X)
+    end
+
+    def install_desktop(dir)
+        desktop.save(dir)
+        out, status = Open3.capture2e("scp", "-q", "-r", "-o", "ConnectTimeout=10", *desktop.files.keys.map { |name| File.join(dir, name[%r{\A[^/]+}]) }, "#{HOST}:Desktop/")
+        raise "Couldn't copy to #{HOST}: #{errors(out)}" unless status.success?
+    end
+
+    # Runs the launcher that's on the desktop and answers its question with N
+    def try_desktop
+        run("'n' | cmd /c \"$HOME\\Desktop\\#{desktop.files.keys.first}\"")
+    end
+
     def command
         "powershell -NoProfile -EncodedCommand #{[READ_STDIN.encode("UTF-16LE")].pack("m0")}"
     end
