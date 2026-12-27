@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+
+require_relative "resi/resi"
+
+user, pass = ENV["RESI_USERNAME"].to_s, ENV["RESI_PASSWORD"].to_s
+abort "Run it as `secrets ./resi-login` so the Resi login comes from the Launch vault" if user.empty? || pass.empty?
+
+puts "Saved a Resi token to #{Resi::TOKEN_FILE}, good until #{Resi.login(user, pass)}"

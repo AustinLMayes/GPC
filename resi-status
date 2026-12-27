@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+
+require "json"
+require_relative "resi/resi"
+
+Resi.encoders.each do |e|
+    puts "#{e.delete("name") || e["uuid"]}: #{JSON.generate(e.except("uuid"))}"
+end
