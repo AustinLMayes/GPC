@@ -1,0 +1,139 @@
+#!/usr/bin/env ruby
+
+Encoding.default_external = Encoding::UTF_8
+
+require "fileutils"
+require "open3"
+require "optparse"
+require_relative "page6/lighting_pc"
+require_relative "watch/feed"
+require_relative "watch/rules"
+
+PAGE_EVERY = 5 * 60
+options = { dir: File.expand_path("~/.local/state/gpc/watch"), replay: [] }
+OptionParser.new do |opts|
+    opts.banner = <<~USAGE
+        Usage: service-watch [--dry-run] [--at HH:MM]
+               service-watch --replay onyx-DATE.log --replay propres-DATE.log [--at HH:MM]
+
+        Watches a service read-only and sends each departure from the plan through ax tell. Stops 3 hours after the start.
+        Song speeds come from the last onyx-page6 plan or apply given --song.
+
+    USAGE
+    opts.on("--dry-run", "Print alerts instead of sending them") { options[:dry_run] = true }
+    opts.on("--at HH:MM", "When the service starts (default from the plan onyx-page6 last saved, else 10:00)") { |v| options[:at] = v }
+    opts.on("--dir DIR", "Where logs go (default #{options[:dir]})") { |v| options[:dir] = File.expand_path(v) }
+    opts.on("--replay FILE", "Run a saved log through the rules and print what it would send. Repeatable") { |v| options[:replay] << v }
+end.parse!
+
+def find_week(now, at)
+    week = Week.find(now)
+    start = Time.parse(at || "10:00", now)
+    return Week.new(start) if week.nil?
+    at.nil? ? week : Week.new(start, week.speeds)
+end
+
+def describe(week)
+    puts "Service at #{week.starts_at.strftime("%a %-d %b %H:%M")}"
+    return puts "No song speeds saved for it, so speeds aren't checked. Run onyx-page6 plan with --song" if week.speeds.empty?
+    week.speeds.each { |title, speed| puts "  #{title}: #{speed || "no speed picked, not checked"}" }
+end
+
+def print_alert(alert)
+    puts "#{alert.at.strftime("%H:%M:%S")} ALERT #{alert.what}"
+end
+
+def replay(files, at)
+    events = files.flat_map do |file|
+        source, date = File.basename(file).match(/\A(\w+)-(\d{4}-\d\d-\d\d)/)&.captures
+        abort "#{file} isn't named like onyx-2026-12-27.log" if date.nil?
+        File.readlines(file, chomp: true).map(&:scrub).grep(/\A\d\d:\d\d:\d\d/).map { |line| [Time.parse("#{date} #{line.split.first}"), source.to_sym, line] }
+    end
+    events = events.each_with_index.sort_by { |event, i| [event.first, i] }.map(&:first)
+    abort "Nothing to replay" if events.empty?
+    week = find_week(events.first.first, at)
+    describe(week)
+    rules = Rules.new(week)
+    alerts = events.flat_map { |event| rules.event(*event) } + rules.tick(events.last.first + 60)
+    alerts.each { |alert| print_alert(alert) }
+    puts "#{alerts.size} alerts"
+end
+
+def send_alert(what)
+    3.times do
+        out, status = Open3.capture2e("ax", "tell", "--kind", "notify", "--board", "--what", what)
+        return if status.success?
+        puts "ax tell failed: #{out.strip}"
+        sleep 5
+    end
+    puts "NOT SENT: #{what}"
+end
+
+def feeds(sink)
+    folder = File.join(__dir__, "watch")
+    cg1 = Open3.capture2("ssh", "-T", "-G", "gpc-cg1").first[/^hostname (\S+)/, 1]
+    ssh = %w[ssh -T -o ConnectTimeout=10 -o BatchMode=yes]
+    [
+        Feed.new(:onyx, [*ssh, LightingPC::HOST, LightingPC.command], File.read("#{folder}/onyx.ps1"), &sink),
+        Feed.new(:propres, [*ssh, "gpc-cg2", "zsh -s"], "CG1=#{cg1}\n" + File.read("#{folder}/propres.sh"), &sink),
+        Feed.new(:unity, [*ssh, "gpc-signage", "bash -s"], File.read("#{folder}/unity.sh"), &sink)
+    ]
+end
+
+def watch_page(queue, sink, until_time)
+    while Time.now < until_time
+        begin
+            show = LightingPC.read
+            sink.call(:page, "#{Time.now.strftime("%H:%M:%S")} connected")
+            queue << [:page, show]
+        rescue StandardError => e
+            sink.call(:page, "#{Time.now.strftime("%H:%M:%S")} failed: #{e.message.lines.first.to_s.strip}")
+            sink.call(:page, "#{Time.now.strftime("%H:%M:%S")} lost")
+        end
+        sleep PAGE_EVERY
+    end
+end
+
+$stdout.sync = true
+if options[:replay].any?
+    replay(options[:replay], options[:at])
+    exit
+end
+
+week = find_week(Time.now, options[:at])
+describe(week)
+abort "That service is already over" if Time.now > week.ends_at
+FileUtils.mkdir_p(options[:dir])
+date = Time.now.strftime("%F")
+logs = Hash.new { |all, source| all[source] = File.open(File.join(options[:dir], "#{source}-#{date}.log"), "a").tap { |log| log.sync = true } }
+queue = Queue.new
+sink = ->(source, line) { queue << [source, line] }
+threads = feeds(sink).map { |feed| Thread.new { feed.run } } << Thread.new { watch_page(queue, sink, week.starts_at) }
+threads.each { |thread| thread.abort_on_exception = true }
+%w[INT TERM].each { |signal| trap(signal) { Thread.main.raise(Interrupt) } }
+rules = Rules.new(week)
+sending = []
+puts "Watching until #{week.ends_at.strftime("%H:%M")}, logs in #{options[:dir]}. Ctrl-C stops it"
+
+begin
+    while Time.now < week.ends_at
+        source, item = queue.pop(timeout: 0.5)
+        now = Time.now
+        logs[source].puts(item) if item.is_a?(String)
+        puts "#{source} #{item}" if item.is_a?(String) && item.match?(/\A\S+ (connected|lost|failed)/)
+        alerts = case item
+                 when nil then rules.tick(now)
+                 when Show then rules.page(now, item)
+                 else rules.event(now, source, item)
+                 end
+        alerts.each do |alert|
+            print_alert(alert)
+            logs[:alerts].puts("#{alert.at.strftime("%H:%M:%S")} #{alert.what}")
+            sending << Thread.new { send_alert(alert.what) } unless options[:dry_run]
+        end
+    end
+rescue Interrupt
+    puts "Stopped"
+end
+threads.each(&:kill).each(&:join)
+sending.each(&:join)

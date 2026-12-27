@@ -21,4 +21,13 @@ secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
 
 `releases` points each slot's release at the slot before it, for after someone fills slots by hand.
 
-`plan` only prints. `apply`, `releases` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.
+`plan` writes nothing to the show. `apply`, `releases` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.
+
+## Service watch
+
+`service-watch` reads the lighting PC, both ProPresenters, Companion and Unity during a service and sends an alert through `ax tell` when something departs from the plan. It only reads. Song speeds are the ones `onyx-page6 plan` or `apply` was last given with `--song`.
+
+```bash
+./service-watch --dry-run
+./service-watch --replay onyx-2026-12-27.log --replay propres-2026-12-27.log
+```

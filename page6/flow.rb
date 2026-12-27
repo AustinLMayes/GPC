@@ -21,6 +21,10 @@ class Flow
 
     attr_reader :slots
 
+    def self.plain(title)
+        title.downcase.gsub(/[^a-z0-9]/, "")
+    end
+
     def initialize(show, items, songs: {}, after: {})
         @show = show
         @slots = [segment(:prex), segment(:one_min)] + service_slots(items, after) + %i[sermon prayer postx].map { |kind| segment(kind) }
@@ -98,15 +102,11 @@ class Flow
     end
 
     def match(songs, name)
-        wanted = plain(name)
-        found = songs.select { |song| plain(song[:title]) == wanted }
-        found = songs.select { |song| plain(song[:title]).include?(wanted) || wanted.include?(plain(song[:title])) } if found.empty?
+        wanted = Flow.plain(name)
+        found = songs.select { |song| Flow.plain(song[:title]) == wanted }
+        found = songs.select { |song| Flow.plain(song[:title]).include?(wanted) || wanted.include?(Flow.plain(song[:title])) } if found.empty?
         raise "#{name} matches #{found.size} of: #{songs.map { |song| song[:title] }.join(", ")}" unless found.size == 1
         found.first
-    end
-
-    def plain(title)
-        title.downcase.gsub(/[^a-z0-9]/, "")
     end
 
     def check

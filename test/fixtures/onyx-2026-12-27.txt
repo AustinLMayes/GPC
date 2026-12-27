@@ -1,0 +1,327 @@
+08:31:56.2 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:31:56.2 ON   64 COMP - Master Control | cue '4 Fast' lvl 255
+08:32:02.9 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:32:02.9 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:32:02.9 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:32:02.9 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:32:02.9 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:32:02.9 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:32:02.9 OFF  56 HOUSE - Fast Song
+08:32:04.0 OFF  103 SEG - Med Song
+08:32:05.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:32:05.9 OFF  63 COMP - PRESS
+08:32:05.9 OFF  61 COMP - Page
+08:32:05.9 OFF  62 COMP - Button
+08:33:02.2 ON   62 COMP - Button | cue '13 Button 13' lvl 255
+08:33:02.2 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:33:02.2 ON   58 HOUSE - Slow Song | cue '1 Cue 1' lvl 255
+08:33:02.2 CHG  64 COMP - Master Control | cue '6 Slow' lvl 255
+08:33:02.2 ON   104 SEG - Slow Song | cue '1 Macros' lvl 255
+08:33:02.2 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:33:02.2 OFF  57 HOUSE - Mid Song
+08:33:03.0 OFF  104 SEG - Slow Song
+08:33:04.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:33:05.2 OFF  62 COMP - Button
+08:33:05.2 OFF  61 COMP - Page
+08:33:05.2 OFF  63 COMP - PRESS
+08:37:01.7 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:37:01.7 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:37:01.7 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:37:01.7 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:37:01.7 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:37:01.7 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:37:01.7 OFF  58 HOUSE - Slow Song
+08:37:02.6 OFF  102 SEG - Fast Song
+08:37:03.7 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:37:04.8 OFF  62 COMP - Button
+08:37:04.8 OFF  61 COMP - Page
+08:37:04.8 OFF  63 COMP - PRESS
+08:40:18.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:40:18.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:40:18.5 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:40:18.5 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:40:19.7 OFF  102 SEG - Fast Song
+08:40:20.5 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:40:21.6 OFF  63 COMP - PRESS
+08:40:21.6 OFF  61 COMP - Page
+08:40:21.6 OFF  62 COMP - Button
+08:40:34.5 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:40:34.5 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:40:34.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:40:34.5 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:40:34.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:40:34.5 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:40:34.5 OFF  56 HOUSE - Fast Song
+08:40:35.3 OFF  103 SEG - Med Song
+08:40:36.4 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:40:37.5 OFF  63 COMP - PRESS
+08:40:37.5 OFF  61 COMP - Page
+08:40:37.5 OFF  62 COMP - Button
+08:42:33.7 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:42:33.7 OFF  57 HOUSE - Mid Song
+08:42:34.0 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:42:34.0 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:42:34.0 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:42:34.0 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:42:34.0 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:42:34.8 OFF  102 SEG - Fast Song
+08:42:35.9 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:42:37.0 OFF  63 COMP - PRESS
+08:42:37.0 OFF  61 COMP - Page
+08:42:37.0 OFF  62 COMP - Button
+08:42:53.9 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:42:53.9 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:42:53.9 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:42:53.9 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:42:53.9 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:42:53.9 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:42:53.9 OFF  56 HOUSE - Fast Song
+08:42:55.0 OFF  103 SEG - Med Song
+08:42:55.8 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:42:56.9 OFF  63 COMP - PRESS
+08:42:56.9 OFF  61 COMP - Page
+08:42:56.9 OFF  62 COMP - Button
+08:44:05.6 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:44:05.6 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:44:05.6 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:44:05.6 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:44:05.6 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:44:05.6 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:44:05.6 OFF  57 HOUSE - Mid Song
+08:44:06.7 OFF  102 SEG - Fast Song
+08:44:07.6 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:44:08.7 OFF  63 COMP - PRESS
+08:44:08.7 OFF  61 COMP - Page
+08:44:08.7 OFF  62 COMP - Button
+08:44:36.3 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:44:36.3 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:44:36.3 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:44:36.3 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:44:36.3 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:44:36.3 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:44:36.3 OFF  56 HOUSE - Fast Song
+08:44:37.2 OFF  103 SEG - Med Song
+08:44:38.3 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:44:39.5 OFF  63 COMP - PRESS
+08:44:39.5 OFF  61 COMP - Page
+08:44:39.5 OFF  62 COMP - Button
+08:51:44.5 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:51:44.5 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:51:44.5 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:51:44.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:51:44.5 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:51:44.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:51:44.5 OFF  57 HOUSE - Mid Song
+08:51:45.7 OFF  102 SEG - Fast Song
+08:51:46.5 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:51:47.5 OFF  62 COMP - Button
+08:51:47.5 OFF  63 COMP - PRESS
+08:51:47.5 OFF  61 COMP - Page
+08:52:07.0 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:52:07.0 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:52:07.0 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:52:07.0 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:52:07.8 OFF  102 SEG - Fast Song
+08:52:08.9 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:52:10.0 OFF  62 COMP - Button
+08:52:10.0 OFF  61 COMP - Page
+08:52:10.0 OFF  63 COMP - PRESS
+08:53:23.1 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:53:23.1 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:53:23.1 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:53:23.1 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:53:24.0 OFF  102 SEG - Fast Song
+08:53:25.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:53:26.2 OFF  63 COMP - PRESS
+08:53:26.2 OFF  61 COMP - Page
+08:53:26.2 OFF  62 COMP - Button
+08:53:38.1 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:53:38.1 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:53:38.1 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:53:38.1 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:53:38.1 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:53:38.1 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:53:38.1 OFF  56 HOUSE - Fast Song
+08:53:39.0 OFF  103 SEG - Med Song
+08:53:40.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:53:41.2 OFF  63 COMP - PRESS
+08:53:41.2 OFF  61 COMP - Page
+08:53:41.2 OFF  62 COMP - Button
+08:54:22.2 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:54:22.2 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:54:22.2 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:54:22.2 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:54:22.2 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:54:22.2 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:54:22.2 OFF  57 HOUSE - Mid Song
+08:54:23.0 OFF  102 SEG - Fast Song
+08:54:24.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:54:25.2 OFF  63 COMP - PRESS
+08:54:25.2 OFF  61 COMP - Page
+08:54:25.2 OFF  62 COMP - Button
+08:54:49.8 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:54:49.8 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:54:49.8 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:54:49.8 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:54:49.8 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:54:49.8 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:54:49.8 OFF  56 HOUSE - Fast Song
+08:54:50.7 OFF  103 SEG - Med Song
+08:54:51.8 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:54:52.9 OFF  63 COMP - PRESS
+08:54:52.9 OFF  61 COMP - Page
+08:54:52.9 OFF  62 COMP - Button
+08:55:37.1 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:55:37.1 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:55:37.1 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:55:37.1 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:55:37.1 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:55:37.1 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:55:37.1 OFF  57 HOUSE - Mid Song
+08:55:38.2 OFF  102 SEG - Fast Song
+08:55:39.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:55:40.2 OFF  63 COMP - PRESS
+08:55:40.2 OFF  61 COMP - Page
+08:55:40.2 OFF  62 COMP - Button
+08:56:15.5 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+08:56:15.5 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+08:56:15.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:56:15.5 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+08:56:15.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:56:15.5 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+08:56:15.5 OFF  56 HOUSE - Fast Song
+08:56:16.7 OFF  103 SEG - Med Song
+08:56:17.5 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:56:18.7 OFF  63 COMP - PRESS
+08:56:18.7 OFF  61 COMP - Page
+08:56:18.7 OFF  62 COMP - Button
+08:58:17.3 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+08:58:17.3 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+08:58:17.3 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+08:58:17.3 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+08:58:17.3 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+08:58:17.3 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+08:58:17.3 OFF  57 HOUSE - Mid Song
+08:58:18.1 OFF  102 SEG - Fast Song
+08:58:19.2 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+08:58:20.3 OFF  62 COMP - Button
+08:58:20.3 OFF  61 COMP - Page
+08:58:20.3 OFF  63 COMP - PRESS
+09:10:06.5 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+09:10:06.5 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+09:10:06.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+09:10:06.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+09:10:07.4 OFF  102 SEG - Fast Song
+09:10:08.5 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+09:10:09.6 OFF  62 COMP - Button
+09:10:09.6 OFF  63 COMP - PRESS
+09:10:09.6 OFF  61 COMP - Page
+09:18:42.1 ON   62 COMP - Button | cue '3 Button 3' lvl 255
+09:18:42.1 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+09:18:42.1 CHG  64 COMP - Master Control | cue '1 Pre' lvl 255
+09:18:42.1 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+09:18:42.1 ON   52 HOUSE - Pre/Post | cue '1 am' lvl 255
+09:18:42.1 ON   105 SEG - PreX | cue '1 Macros' lvl 255
+09:18:42.1 OFF  56 HOUSE - Fast Song
+09:18:42.9 OFF  105 SEG - PreX
+09:18:44.1 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+09:18:45.2 OFF  62 COMP - Button
+09:18:45.2 OFF  61 COMP - Page
+09:18:45.2 OFF  63 COMP - PRESS
+09:58:56.0 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+09:58:56.0 ON   107 SEG - Countdown | cue '1 Macros' lvl 255
+09:58:56.0 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+09:58:56.0 CHG  64 COMP - Master Control | cue '2 1 MIN' lvl 255
+09:58:56.0 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+09:58:56.0 ON   62 COMP - Button | cue '4 Button 4' lvl 255
+09:58:56.0 OFF  52 HOUSE - Pre/Post
+09:58:56.8 OFF  107 SEG - Countdown
+09:58:57.9 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+09:58:59.0 OFF  63 COMP - PRESS
+09:58:59.0 OFF  62 COMP - Button
+09:58:59.0 OFF  61 COMP - Page
+09:59:59.5 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+09:59:59.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+09:59:59.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+09:59:59.5 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+09:59:59.5 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+10:00:00.6 OFF  102 SEG - Fast Song
+10:00:01.4 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+10:00:02.5 OFF  63 COMP - PRESS
+10:00:02.5 OFF  61 COMP - Page
+10:00:02.5 OFF  62 COMP - Button
+10:04:18.9 ON   53 HOUSE - Speak | cue '1 Cue 1' lvl 255
+10:04:18.9 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+10:04:18.9 CHG  64 COMP - Master Control | cue '8 Prelim' lvl 255
+10:04:18.9 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+10:04:18.9 ON   62 COMP - Button | cue '19 Button 19' lvl 255
+10:04:18.9 ON   108 SEG - Prelim | cue '1 Macros' lvl 255
+10:04:18.9 OFF  56 HOUSE - Fast Song
+10:04:19.7 OFF  108 SEG - Prelim
+10:04:20.8 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+10:04:21.9 OFF  63 COMP - PRESS
+10:04:21.9 OFF  62 COMP - Button
+10:04:21.9 OFF  61 COMP - Page
+10:13:46.8 ON   56 HOUSE - Fast Song | cue '1 Cue 1' lvl 255
+10:13:46.8 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+10:13:46.8 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+10:13:46.8 CHG  64 COMP - Master Control | cue '4 Fast' lvl 255
+10:13:46.8 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+10:13:46.8 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+10:13:46.8 OFF  53 HOUSE - Speak
+10:13:47.7 OFF  102 SEG - Fast Song
+10:13:48.8 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+10:13:49.9 OFF  61 COMP - Page
+10:13:49.9 OFF  62 COMP - Button
+10:13:49.9 OFF  63 COMP - PRESS
+10:18:39.4 ON   102 SEG - Fast Song | cue '1 Macros' lvl 255
+10:18:39.4 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+10:18:39.4 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+10:18:39.4 ON   62 COMP - Button | cue '11 Button 11' lvl 255
+10:18:40.5 OFF  102 SEG - Fast Song
+10:18:41.6 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+10:18:42.4 OFF  63 COMP - PRESS
+10:18:42.4 OFF  61 COMP - Page
+10:18:42.4 OFF  62 COMP - Button
+10:21:40.0 ON   57 HOUSE - Mid Song | cue '1 Cue 1' lvl 255
+10:21:40.0 OFF  56 HOUSE - Fast Song
+10:23:43.5 CHG  64 COMP - Master Control | cue '5 Med' lvl 255
+10:23:43.8 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+10:23:43.8 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+10:23:43.8 ON   62 COMP - Button | cue '12 Button 12' lvl 255
+10:23:43.8 ON   103 SEG - Med Song | cue '1 CQ2A' lvl 255
+10:23:44.6 OFF  103 SEG - Med Song
+10:23:45.7 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+10:23:46.8 OFF  63 COMP - PRESS
+10:23:46.8 OFF  61 COMP - Page
+10:23:46.8 OFF  62 COMP - Button
+10:28:03.2 ON   58 HOUSE - Slow Song | cue '1 Cue 1' lvl 255
+10:28:03.2 OFF  57 HOUSE - Mid Song
+10:37:14.5 ON   110 SEG - Sermon | cue '1 Macros' lvl 255
+10:37:14.5 ON   62 COMP - Button | cue '20 Button 20' lvl 255
+10:37:14.5 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+10:37:14.5 CHG  64 COMP - Master Control | cue '9 Preach' lvl 255
+10:37:14.5 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+10:37:14.5 ON   54 HOUSE - Sermon | cue '1 Cue 1' lvl 255
+10:37:14.5 OFF  58 HOUSE - Slow Song
+10:37:15.6 OFF  110 SEG - Sermon
+10:37:16.5 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+10:37:17.5 OFF  62 COMP - Button
+10:37:17.5 OFF  61 COMP - Page
+10:37:17.5 OFF  63 COMP - PRESS
+11:29:32.6 ON   59 HOUSE - Prayer | cue '1 Cue 1' lvl 255
+11:29:32.6 OFF  54 HOUSE - Sermon
+11:40:36.3 ON   62 COMP - Button | cue '5 Button 5' lvl 255
+11:40:36.3 ON   52 HOUSE - Pre/Post | cue '1 am' lvl 255
+11:40:36.3 ON   61 COMP - Page | cue '11 Page 11' lvl 255
+11:40:36.3 ON   106 SEG - PostX | cue '1 Macros' lvl 255
+11:40:36.3 CHG  64 COMP - Master Control | cue '3 Post' lvl 255
+11:40:36.3 ON   63 COMP - PRESS | cue '1 DOWN' lvl 255
+11:40:36.3 OFF  59 HOUSE - Prayer
+11:40:37.1 OFF  106 SEG - PostX
+11:40:38.2 CHG  63 COMP - PRESS | cue '2 UP' lvl 255
+11:40:39.3 OFF  62 COMP - Button
+11:40:39.3 OFF  63 COMP - PRESS
+11:40:39.3 OFF  61 COMP - Page
+11:57:33.6 OFF  52 HOUSE - Pre/Post
+11:57:33.6 OFF  64 COMP - Master Control

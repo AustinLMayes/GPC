@@ -1,4 +1,5 @@
 require "onyx"
+require_relative "../macros"
 
 class Show
     PAGE = 6
@@ -64,6 +65,12 @@ class Show
     def macros_match?(id, lines, exact: false)
         return macros(id).sort == lines.sort if exact
         [macros(id), lines].map { |l| l.reject { |line| dead_release?(line) }.sort }.uniq.size == 1
+    end
+
+    def stale_releases
+        slots.each_cons(2).reject do |(_, before), (_, id)|
+            before == id || (segment_config?(id) && macros(id).include?(Macros.release(before)))
+        end.map { |_, (x, _)| x }
     end
 
     def snapshot(ids)

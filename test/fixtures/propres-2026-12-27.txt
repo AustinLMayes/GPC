@@ -1,0 +1,514 @@
+08:31:55 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":24}}
+08:31:55 cg2 look/current {"id":{"name":"LYRICS","index":0},"screens":[{"video_input":true,"media":true,"slide":true,"announcements":true,"props":false,"messages":false,"presentation":"4A7BB161-A2BF-4420-8A8F-56FEBE01E398","mask":"338C3CCA-87B1-481D-B117-AFDEF9F1B6DB"},{"video_input":false,"media":false,"slide":true,"announcements":false,"props":true,"messages":false,"presentation":"0F378306-203A-4A47-824F-C1826742DD5D","m
+08:31:55 cg2 announcement/slide_index {"announcement_index":null}
+08:37:00 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":58}}
+08:38:13 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":59}}
+08:40:52 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":60,"remaining_cues":59}}
+08:40:52 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:42:43 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":35}}
+08:42:57 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:44:14 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":59}}
+08:44:48 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+08:45:33 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":31,"remaining_cues":30}}
+08:45:34 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":3}}
+08:45:51 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":9}}
+08:46:58 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":4}}
+08:47:03 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":2}}
+08:47:05 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:47:07 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":2}}
+08:47:08 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":1}}
+08:48:48 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+08:48:53 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:48:53 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+08:48:55 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":45}}
+08:49:11 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":44}}
+08:49:26 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+08:49:29 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":48,"remaining_cues":43}}
+08:49:29 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":58}}
+08:49:41 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":26}}
+08:49:49 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+08:49:50 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:49:50 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+08:49:52 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+08:50:11 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":36}}
+08:50:24 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":35}}
+08:50:39 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":34}}
+08:50:48 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":33}}
+08:50:51 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":30}}
+08:50:52 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":35}}
+08:50:56 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:51:08 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":35}}
+08:51:45 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":26}}
+08:51:49 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":25}}
+08:52:04 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":24}}
+08:52:19 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":23}}
+08:52:32 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":22}}
+08:52:40 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":21}}
+08:52:43 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":22}}
+08:52:47 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":17}}
+08:53:00 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":15}}
+08:53:14 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":14}}
+08:53:16 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":13}}
+08:53:21 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":12}}
+08:53:28 cg2 presentation/slide_index {"presentation_index":{"index":36,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":11}}
+08:53:34 cg2 presentation/slide_index {"presentation_index":{"index":37,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":10}}
+08:53:43 cg2 presentation/slide_index {"presentation_index":{"index":38,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":9}}
+08:53:53 cg2 presentation/slide_index {"presentation_index":{"index":39,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":8}}
+08:53:57 cg2 presentation/slide_index {"presentation_index":{"index":40,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":7}}
+08:54:04 cg2 presentation/slide_index {"presentation_index":{"index":41,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":6}}
+08:54:10 cg2 presentation/slide_index {"presentation_index":{"index":42,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":5}}
+08:54:29 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:54:44 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:54:54 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:55:36 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":35}}
+08:56:12 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+08:57:34 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+08:57:50 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+08:57:57 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+08:57:59 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":29}}
+08:58:00 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+08:58:14 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:58:15 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":35}}
+08:58:18 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":34}}
+08:58:20 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:58:22 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":34}}
+08:58:25 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":33}}
+08:58:32 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":32}}
+08:58:39 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":31}}
+08:58:45 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:58:46 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":31}}
+08:58:49 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":30}}
+08:58:52 cg2 presentation/slide_index {"presentation_index":null}
+08:58:52 cg2 announcement/slide_index {"announcement_index":null}
+08:58:54 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":29}}
+08:58:55 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+08:58:57 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":29}}
+08:59:00 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":28}}
+08:59:09 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":27}}
+08:59:12 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":26}}
+08:59:26 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":25}}
+08:59:26 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":24}}
+08:59:32 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":23}}
+08:59:38 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":22}}
+08:59:48 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":21}}
+08:59:57 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":20}}
+09:00:00 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":19}}
+09:00:09 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":18}}
+09:00:27 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":17}}
+09:00:29 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":16}}
+09:00:36 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":15}}
+09:00:43 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":14}}
+09:00:51 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":13}}
+09:01:00 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":12}}
+09:01:04 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":11}}
+09:01:11 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":10}}
+09:01:21 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":9}}
+09:01:26 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":8}}
+09:01:32 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":7}}
+09:01:39 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":6}}
+09:01:47 cg2 presentation/slide_index {"presentation_index":{"index":31,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":5}}
+09:02:17 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:02:30 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:02:39 cg2 presentation/slide_index {"presentation_index":null}
+09:02:39 cg2 announcement/slide_index {"announcement_index":null}
+09:02:45 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+09:02:46 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:02:56 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:03:05 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:03:21 cg2 presentation/slide_index {"presentation_index":null}
+09:03:21 cg2 announcement/slide_index {"announcement_index":null}
+09:03:26 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:03:35 cg2 presentation/slide_index {"presentation_index":null}
+09:03:41 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:03:46 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":29}}
+09:03:48 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:03:52 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":24}}
+09:03:54 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:03:58 cg2 presentation/slide_index {"presentation_index":null}
+09:04:10 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:04:11 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:04:35 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:04:40 cg2 announcement/slide_index {"announcement_index":null}
+09:04:43 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:04:45 cg2 presentation/slide_index {"presentation_index":null}
+09:04:54 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:04:57 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":24}}
+09:04:58 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":23}}
+09:05:01 cg2 presentation/slide_index {"presentation_index":null}
+09:05:01 cg2 announcement/slide_index {"announcement_index":null}
+09:05:08 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:05:09 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:05:12 cg2 presentation/slide_index {"presentation_index":{"index":47,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":0}}
+09:05:26 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:05:33 cg2 announcement/slide_index {"announcement_index":null}
+09:05:34 cg2 presentation/slide_index {"presentation_index":null}
+09:05:40 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:05:40 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:05:55 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:05:58 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:06:02 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:06:03 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:06:06 cg2 presentation/slide_index {"presentation_index":null}
+09:06:06 cg2 announcement/slide_index {"announcement_index":null}
+09:06:13 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:06:27 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:06:30 cg2 presentation/slide_index {"presentation_index":null}
+09:06:38 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:06:48 cg2 announcement/slide_index {"announcement_index":null}
+09:06:48 cg2 presentation/slide_index {"presentation_index":null}
+09:06:54 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:07:00 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":45}}
+09:07:01 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":44}}
+09:07:02 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+09:07:02 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+09:07:14 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:07:21 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:07:26 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":29}}
+09:07:27 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":28}}
+09:07:27 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":27}}
+09:07:29 cg2 presentation/slide_index {"presentation_index":null}
+09:07:29 cg2 announcement/slide_index {"announcement_index":null}
+09:07:32 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:07:33 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:07:35 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:07:42 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:07:46 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:07:51 cg2 presentation/slide_index {"presentation_index":null}
+09:07:51 cg2 announcement/slide_index {"announcement_index":null}
+09:08:00 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:08:01 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:08:26 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+09:08:28 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+09:08:31 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":29}}
+09:08:32 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":28}}
+09:08:33 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":22}}
+09:08:34 cg2 presentation/slide_index {"presentation_index":null}
+09:08:34 cg2 announcement/slide_index {"announcement_index":null}
+09:09:58 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+09:10:04 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+09:10:07 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":59}}
+09:11:19 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":56}}
+09:11:23 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":55}}
+09:11:29 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":54}}
+09:11:30 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":59}}
+09:11:31 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":54}}
+09:11:34 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":53}}
+09:11:38 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":52}}
+09:11:40 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":51}}
+09:11:43 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":50}}
+09:11:46 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":49}}
+09:11:48 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":48}}
+09:11:50 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":47}}
+09:11:53 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":46}}
+09:11:57 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":45}}
+09:11:57 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":44}}
+09:11:58 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":43}}
+09:12:09 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":42}}
+09:12:14 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":41}}
+09:12:20 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":40}}
+09:12:24 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":39}}
+09:12:30 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":38}}
+09:12:37 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":37}}
+09:12:38 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":36}}
+09:12:41 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":35}}
+09:12:44 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":34}}
+09:12:46 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":33}}
+09:12:48 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":32}}
+09:12:50 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":31}}
+09:12:53 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":30}}
+09:12:55 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":29}}
+09:12:58 cg2 presentation/slide_index {"presentation_index":{"index":31,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":28}}
+09:13:01 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":27}}
+09:13:11 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":26}}
+09:13:12 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":25}}
+09:13:14 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":24}}
+09:13:17 cg2 presentation/slide_index {"presentation_index":{"index":36,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":23}}
+09:13:22 cg2 presentation/slide_index {"presentation_index":{"index":37,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":22}}
+09:13:26 cg2 presentation/slide_index {"presentation_index":{"index":38,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":21}}
+09:13:29 cg2 presentation/slide_index {"presentation_index":{"index":39,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":20}}
+09:13:33 cg2 presentation/slide_index {"presentation_index":{"index":40,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":19}}
+09:13:35 cg2 presentation/slide_index {"presentation_index":{"index":41,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":18}}
+09:13:40 cg2 presentation/slide_index {"presentation_index":{"index":42,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":17}}
+09:13:43 cg2 presentation/slide_index {"presentation_index":{"index":43,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":16}}
+09:13:46 cg2 presentation/slide_index {"presentation_index":{"index":44,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":15}}
+09:13:52 cg2 presentation/slide_index {"presentation_index":{"index":45,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":14}}
+09:14:30 cg2 presentation/slide_index {"presentation_index":{"index":58,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":1}}
+09:16:01 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":42}}
+09:16:09 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":41}}
+09:16:16 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":40}}
+09:16:22 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":39}}
+09:16:27 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":38}}
+09:33:29 cg2 presentation/slide_index {"presentation_index":null}
+09:59:59 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":59}}
+10:00:11 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":58}}
+10:00:26 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":57}}
+10:00:31 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":56}}
+10:00:35 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":55}}
+10:00:41 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":54}}
+10:00:45 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":53}}
+10:00:48 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":52}}
+10:00:51 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":51}}
+10:00:55 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":50}}
+10:00:57 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":49}}
+10:01:00 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":48}}
+10:01:02 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":47}}
+10:01:05 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":46}}
+10:01:07 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":45}}
+10:01:10 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":44}}
+10:01:11 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":43}}
+10:01:21 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":42}}
+10:01:25 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":41}}
+10:01:31 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":40}}
+10:01:36 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":39}}
+10:01:41 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":38}}
+10:01:46 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":37}}
+10:01:49 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":36}}
+10:01:52 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":35}}
+10:01:55 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":34}}
+10:01:58 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":33}}
+10:02:00 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":32}}
+10:02:02 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":31}}
+10:02:05 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":30}}
+10:02:09 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":29}}
+10:02:10 cg2 presentation/slide_index {"presentation_index":{"index":31,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":28}}
+10:02:12 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":27}}
+10:02:21 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":26}}
+10:02:24 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":25}}
+10:02:26 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":24}}
+10:02:31 cg2 presentation/slide_index {"presentation_index":{"index":36,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":23}}
+10:02:33 cg2 presentation/slide_index {"presentation_index":{"index":37,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":22}}
+10:02:38 cg2 presentation/slide_index {"presentation_index":{"index":38,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":21}}
+10:02:41 cg2 presentation/slide_index {"presentation_index":{"index":39,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":20}}
+10:02:44 cg2 presentation/slide_index {"presentation_index":{"index":40,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":19}}
+10:02:47 cg2 presentation/slide_index {"presentation_index":{"index":41,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":18}}
+10:02:52 cg2 presentation/slide_index {"presentation_index":{"index":42,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":17}}
+10:02:57 cg2 presentation/slide_index {"presentation_index":{"index":43,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":16}}
+10:02:57 cg2 presentation/slide_index {"presentation_index":{"index":44,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":15}}
+10:03:03 cg2 presentation/slide_index {"presentation_index":{"index":45,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":14}}
+10:03:06 cg2 presentation/slide_index {"presentation_index":{"index":46,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":13}}
+10:03:09 cg2 presentation/slide_index {"presentation_index":{"index":47,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":12}}
+10:03:10 cg2 presentation/slide_index {"presentation_index":{"index":48,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":11}}
+10:03:12 cg2 presentation/slide_index {"presentation_index":{"index":49,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":10}}
+10:03:15 cg2 presentation/slide_index {"presentation_index":{"index":50,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":9}}
+10:03:18 cg2 presentation/slide_index {"presentation_index":{"index":51,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":8}}
+10:03:21 cg2 presentation/slide_index {"presentation_index":{"index":52,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":7}}
+10:03:22 cg2 presentation/slide_index {"presentation_index":{"index":53,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":6}}
+10:03:26 cg2 presentation/slide_index {"presentation_index":{"index":54,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":5}}
+10:03:28 cg2 presentation/slide_index {"presentation_index":{"index":55,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":4}}
+10:03:31 cg2 presentation/slide_index {"presentation_index":{"index":56,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":3}}
+10:03:33 cg2 presentation/slide_index {"presentation_index":{"index":57,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":2}}
+10:03:36 cg2 presentation/slide_index {"presentation_index":{"index":58,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":1}}
+10:03:56 cg2 presentation/slide_index {"presentation_index":{"index":59,"presentation_id":{"name":"That's My King - CeCe Winans","index":601},"total_cues":60,"remaining_cues":0}}
+10:13:48 cg2 presentation/slide_index {"presentation_index":{"index":59,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":60,"remaining_cues":0}}
+10:13:49 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":35}}
+10:14:05 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":34}}
+10:14:17 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":33}}
+10:14:27 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":32}}
+10:14:38 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":31}}
+10:14:48 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":30}}
+10:14:56 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":29}}
+10:15:01 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":28}}
+10:15:08 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":27}}
+10:15:13 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":26}}
+10:15:18 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":25}}
+10:15:30 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":24}}
+10:15:39 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":23}}
+10:15:51 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":22}}
+10:16:01 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":21}}
+10:16:08 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":20}}
+10:16:13 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":19}}
+10:16:23 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":18}}
+10:16:27 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":17}}
+10:16:36 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":16}}
+10:16:40 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":15}}
+10:16:47 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":14}}
+10:16:52 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":13}}
+10:16:59 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":12}}
+10:17:04 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":11}}
+10:17:09 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":10}}
+10:17:16 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":9}}
+10:17:22 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":8}}
+10:17:28 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":7}}
+10:17:35 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":6}}
+10:17:44 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":5}}
+10:17:51 cg2 presentation/slide_index {"presentation_index":{"index":31,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":4}}
+10:17:56 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":3}}
+10:18:03 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":2}}
+10:18:08 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":1}}
+10:18:17 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"Battle Belongs - Phil Wickham","index":43},"total_cues":36,"remaining_cues":0}}
+10:18:41 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":36}}
+10:19:06 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":35}}
+10:19:11 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":34}}
+10:19:18 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":33}}
+10:19:25 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":32}}
+10:19:32 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":31}}
+10:19:42 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":30}}
+10:19:46 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":29}}
+10:19:52 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":28}}
+10:20:00 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":27}}
+10:20:04 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":26}}
+10:20:12 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":25}}
+10:20:17 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":24}}
+10:20:25 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":23}}
+10:20:32 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":22}}
+10:20:42 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":21}}
+10:20:46 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":20}}
+10:20:53 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":19}}
+10:21:01 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":18}}
+10:21:14 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":17}}
+10:21:21 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":16}}
+10:21:29 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":15}}
+10:21:35 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":14}}
+10:21:43 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":13}}
+10:21:53 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":12}}
+10:21:56 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":11}}
+10:22:03 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":10}}
+10:22:11 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":9}}
+10:22:18 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":8}}
+10:22:25 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":7}}
+10:22:32 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":6}}
+10:22:42 cg2 presentation/slide_index {"presentation_index":{"index":31,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":5}}
+10:23:07 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":4}}
+10:23:17 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":3}}
+10:23:22 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":2}}
+10:23:29 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":1}}
+10:23:39 cg2 presentation/slide_index {"presentation_index":{"index":36,"presentation_id":{"name":"All My Worship - Saddleback Worship","index":13},"total_cues":37,"remaining_cues":0}}
+10:23:46 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":47}}
+10:24:01 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":46}}
+10:24:15 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":45}}
+10:24:28 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":44}}
+10:24:43 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+10:24:58 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+10:25:08 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+10:25:12 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+10:25:18 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":38}}
+10:25:27 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":37}}
+10:25:29 cg2 presentation/slide_index {"presentation_index":{"index":11,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":36}}
+10:25:43 cg2 presentation/slide_index {"presentation_index":{"index":12,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":35}}
+10:25:56 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":34}}
+10:26:08 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":33}}
+10:26:12 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":32}}
+10:26:20 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":31}}
+10:26:26 cg2 presentation/slide_index {"presentation_index":{"index":17,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":30}}
+10:26:32 cg2 presentation/slide_index {"presentation_index":{"index":18,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":29}}
+10:26:40 cg2 presentation/slide_index {"presentation_index":{"index":19,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":28}}
+10:26:46 cg2 presentation/slide_index {"presentation_index":{"index":20,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":27}}
+10:26:55 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":26}}
+10:27:08 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":25}}
+10:27:15 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":24}}
+10:27:22 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":23}}
+10:27:29 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":22}}
+10:27:37 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":21}}
+10:27:43 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":20}}
+10:27:50 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":19}}
+10:28:00 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":18}}
+10:28:05 cg2 presentation/slide_index {"presentation_index":{"index":30,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":17}}
+10:28:14 cg2 presentation/slide_index {"presentation_index":{"index":31,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":16}}
+10:28:19 cg2 presentation/slide_index {"presentation_index":{"index":32,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":15}}
+10:28:28 cg2 presentation/slide_index {"presentation_index":{"index":33,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":14}}
+10:28:33 cg2 presentation/slide_index {"presentation_index":{"index":34,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":13}}
+10:28:40 cg2 presentation/slide_index {"presentation_index":{"index":35,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":12}}
+10:28:47 cg2 presentation/slide_index {"presentation_index":{"index":36,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":11}}
+10:28:53 cg2 presentation/slide_index {"presentation_index":{"index":37,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":10}}
+10:29:01 cg2 presentation/slide_index {"presentation_index":{"index":38,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":9}}
+10:29:08 cg2 presentation/slide_index {"presentation_index":{"index":39,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":8}}
+10:29:15 cg2 presentation/slide_index {"presentation_index":{"index":40,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":7}}
+10:29:22 cg2 presentation/slide_index {"presentation_index":{"index":41,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":6}}
+10:29:30 cg2 presentation/slide_index {"presentation_index":{"index":42,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":5}}
+10:29:58 cg2 presentation/slide_index {"presentation_index":{"index":38,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":9}}
+10:30:04 cg2 presentation/slide_index {"presentation_index":{"index":39,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":8}}
+10:30:11 cg2 presentation/slide_index {"presentation_index":{"index":40,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":7}}
+10:30:19 cg2 presentation/slide_index {"presentation_index":{"index":41,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":6}}
+10:30:26 cg2 presentation/slide_index {"presentation_index":{"index":38,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":9}}
+10:30:34 cg2 presentation/slide_index {"presentation_index":{"index":39,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":8}}
+10:30:40 cg2 presentation/slide_index {"presentation_index":{"index":40,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":7}}
+10:30:47 cg2 presentation/slide_index {"presentation_index":{"index":41,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":6}}
+10:30:55 cg2 presentation/slide_index {"presentation_index":{"index":43,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":4}}
+10:31:02 cg2 presentation/slide_index {"presentation_index":{"index":44,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":3}}
+10:31:08 cg2 presentation/slide_index {"presentation_index":{"index":45,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":2}}
+10:31:17 cg2 presentation/slide_index {"presentation_index":{"index":46,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":1}}
+10:31:25 cg2 presentation/slide_index {"presentation_index":{"index":47,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":0}}
+10:31:38 cg2 presentation/slide_index {"presentation_index":{"index":43,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":4}}
+10:31:48 cg2 presentation/slide_index {"presentation_index":{"index":44,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":3}}
+10:31:50 cg2 presentation/slide_index {"presentation_index":{"index":45,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":2}}
+10:32:06 cg2 presentation/slide_index {"presentation_index":{"index":46,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":1}}
+10:32:38 cg2 presentation/slide_index {"presentation_index":{"index":43,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":4}}
+10:32:43 cg2 presentation/slide_index {"presentation_index":{"index":44,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":3}}
+10:32:47 cg2 presentation/slide_index {"presentation_index":{"index":45,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":2}}
+10:32:56 cg2 presentation/slide_index {"presentation_index":{"index":46,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":1}}
+10:33:02 cg2 presentation/slide_index {"presentation_index":{"index":47,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":0}}
+10:33:09 cg2 announcement/slide_index {"announcement_index":{"index":0,"presentation_id":{"name":"_SERMON - WED","index":9},"total_cues":0,"remaining_cues":0}}
+10:33:11 cg2 presentation/slide_index {"presentation_index":null}
+10:33:16 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+10:34:56 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+10:35:03 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+10:35:09 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+10:35:14 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":38}}
+10:35:23 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":37}}
+10:35:25 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+10:35:28 cg2 presentation/slide_index {"presentation_index":null}
+10:35:55 cg2 presentation/slide_index {"presentation_index":{"index":0,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":30}}
+10:39:35 cg2 presentation/slide_index {"presentation_index":{"index":1,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":29}}
+10:39:40 cg2 presentation/slide_index {"presentation_index":{"index":2,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":28}}
+10:39:57 cg2 presentation/slide_index {"presentation_index":{"index":3,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":27}}
+10:40:56 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":26}}
+10:54:29 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":25}}
+10:55:49 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":24}}
+10:57:38 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":23}}
+10:59:40 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":22}}
+11:10:27 cg2 presentation/slide_index {"presentation_index":null}
+11:13:40 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":22}}
+11:16:08 cg2 presentation/slide_index {"presentation_index":{"index":21,"presentation_id":{"name":"_SERMON - SUNDAY","index":8},"total_cues":31,"remaining_cues":9}}
+11:30:47 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":34}}
+11:30:53 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":33}}
+11:30:55 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":32}}
+11:31:05 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":31}}
+11:31:11 cg2 presentation/slide_index {"presentation_index":{"index":13,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":34}}
+11:31:19 cg2 presentation/slide_index {"presentation_index":{"index":14,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":33}}
+11:31:24 cg2 presentation/slide_index {"presentation_index":{"index":15,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":32}}
+11:31:35 cg2 presentation/slide_index {"presentation_index":{"index":16,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":31}}
+11:31:41 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:31:47 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:31:52 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:32:01 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:32:06 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:32:15 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:32:21 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:32:29 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:32:35 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+11:32:41 cg2 presentation/slide_index {"presentation_index":{"index":9,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":38}}
+11:32:48 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+11:33:03 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":25}}
+11:33:23 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":24}}
+11:33:30 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":23}}
+11:33:37 cg2 presentation/slide_index {"presentation_index":{"index":25,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":22}}
+11:33:44 cg2 presentation/slide_index {"presentation_index":{"index":26,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":21}}
+11:33:52 cg2 presentation/slide_index {"presentation_index":{"index":27,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":20}}
+11:34:00 cg2 presentation/slide_index {"presentation_index":{"index":28,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":19}}
+11:34:07 cg2 presentation/slide_index {"presentation_index":{"index":29,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":18}}
+11:34:13 cg2 presentation/slide_index {"presentation_index":{"index":22,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":25}}
+11:34:20 cg2 presentation/slide_index {"presentation_index":{"index":23,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":24}}
+11:34:27 cg2 presentation/slide_index {"presentation_index":{"index":24,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":23}}
+11:34:29 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:34:38 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:34:42 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:34:51 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:34:56 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:35:04 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:35:10 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:35:25 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:35:28 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+11:37:04 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:37:12 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:37:17 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:37:26 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:37:31 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:37:41 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:37:45 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:37:56 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:38:00 cg2 presentation/slide_index {"presentation_index":{"index":4,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":43}}
+11:38:14 cg2 presentation/slide_index {"presentation_index":{"index":5,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":42}}
+11:38:21 cg2 presentation/slide_index {"presentation_index":{"index":6,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":41}}
+11:38:23 cg2 presentation/slide_index {"presentation_index":{"index":7,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":40}}
+11:38:29 cg2 presentation/slide_index {"presentation_index":{"index":8,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":39}}
+11:39:01 cg2 presentation/slide_index {"presentation_index":{"index":10,"presentation_id":{"name":"Always On Time - Elevation Worship","index":20},"total_cues":48,"remaining_cues":37}}

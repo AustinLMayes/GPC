@@ -4,6 +4,7 @@ require "fileutils"
 require "optparse"
 require_relative "page6/flow"
 require_relative "page6/lighting_pc"
+require_relative "page6/week"
 
 options = { type: "Sunday AM Service", songs: {}, after: {}, dir: File.expand_path("~/Documents/onyx-page6") }
 parser = OptionParser.new do |opts|
@@ -116,6 +117,8 @@ begin
         print_page(show, flow.rows, flow.macros, flow.slots.each.with_index(1).to_h { |slot, x| [x, slot.title] }.compact)
         puts
         flow.warnings.each { |line| puts "Warning: #{line}" }
+        week = Week.save(sheet, flow.slots)
+        puts "Saved the song speeds for service-watch to #{week}" if week
         print_changes(show, edit)
         write(show, edit, options) if command == "apply"
     when "restore"
