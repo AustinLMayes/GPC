@@ -173,8 +173,77 @@ class Page6Test < Minitest::Test
                       "Always On Time is fast inside a set, so TIME IN SET restarts there"], built.warnings
     end
 
-    def on_fake_pc(ignore: nil)
-        rows = live.rows.dup
+    def by_hand
+        @by_hand ||= Show.new(fixture("page6-2026-12-27-by-hand"))
+    end
+
+    def test_releases_line_up_after_a_hand_edit
+        change = Edit.releases(by_hand)
+        fixed = change.changed_macros.to_h { |id, lines| [by_hand.slots.key(id), lines.grep(Show::RELEASE).map { |line| by_hand.name(line[/\d+/].to_i) }] }
+        assert_equal({
+            3 => ["COLOR - 1 MIN Brand"], 4 => ["Yellow/Blue"], 5 => ["COLOR - Prelim Brand"], 6 => ["Orange/White"],
+            7 => ["Cyan/Purple"], 8 => ["Magenta/White"], 9 => ["COLOR - Sermon Series"]
+        }, fixed)
+        assert_equal ["Set-Macro"], change.stages.flat_map(&:first).map { |line| line.split.first }.uniq
+    end
+
+    def test_releases_leave_everything_else_alone
+        change = Edit.releases(by_hand)
+        assert_equal by_hand.rows, change.rows
+        refute_includes change.macros, by_hand.find("POWER DOWN")
+        change.macros.each { |id, lines| assert_equal by_hand.macros(id).grep_v(Show::RELEASE), lines.grep_v(Show::RELEASE) }
+    end
+
+    def test_the_first_slot_loses_its_release
+        prex = by_hand.find("COLOR - PreX Brand")
+        stale = with_page(by_hand, by_hand.rows, prex => by_hand.macros(prex) + ["RELEASE IntList 41"])
+        assert_equal by_hand.macros(prex), Edit.releases(stale).changed_macros[prex]
+    end
+
+    def test_releases_of_a_cuelist_in_two_slots
+        prelim, sermon, yellow = ["COLOR - Prelim Brand", "COLOR - Sermon Series", "Yellow/Blue"].map { |name| by_hand.find(name) }
+        page = with_page(by_hand, { 1 => yellow, 2 => prelim, 4 => sermon, 5 => prelim })
+        assert_equal ["RELEASE IntList #{yellow}", "RELEASE IntList #{sermon}"], Edit.releases(page).macros[prelim].grep(Show::RELEASE)
+    end
+
+    def test_releases_skip_a_slot_with_no_segment_config
+        hype, prex = by_hand.find("HYPE"), by_hand.find("COLOR - PreX Brand")
+        change = Edit.releases(with_page(by_hand, { 1 => hype, 2 => prex }))
+        assert_equal({ prex => ["RELEASE IntList #{hype}"] }, change.macros.transform_values { |lines| lines.grep(Show::RELEASE) })
+    end
+
+    def test_verify_wants_the_deleted_release_gone
+        change = Edit.releases(by_hand)
+        prayer = by_hand.find("COLOR - Prayer Blue")
+        change.verify(with_page(by_hand, by_hand.rows, change.macros))
+        still_there = with_page(by_hand, by_hand.rows, change.macros.except(prayer))
+        assert_match(/\ACOLOR - Prayer Blue has .*134/, assert_raises(Edit::Mismatch) { change.verify(still_there) }.message)
+    end
+
+    def test_releases_write_then_match_and_restore
+        change = Edit.releases(by_hand)
+        on_fake_pc(by_hand) do |sent|
+            LightingPC.apply(change)
+            assert_equal 7, sent.flatten.size
+            assert_empty Edit.releases(LightingPC.read).stages
+            LightingPC.apply(Edit.restore(LightingPC.read, by_hand.snapshot(change.ids)))
+            assert_equal by_hand.macros(by_hand.find("Yellow/Blue")), LightingPC.read.macros(by_hand.find("Yellow/Blue"))
+        end
+    end
+
+    def test_releases_only_write_with_yes
+        out, saved = cli("releases", page: "page6-2026-12-27-by-hand")
+        assert_match(/x6   235 Cyan\/Purple\n +release COLOR - Sermon Special -> Orange\/White\n/, out)
+        assert_match(/Dry run, nothing written/, out)
+        refute_match(/SENT/, out)
+        assert_empty saved
+        out, saved = cli("releases", "--yes", page: "page6-2026-12-27-by-hand")
+        assert_match(/Stopped: SENT\nThe page may be half changed\. Put it back with/, out)
+        assert_equal %w[.json .ps1], saved
+    end
+
+    def on_fake_pc(show = live, ignore: nil)
+        rows = show.rows.dup
         macros = {}
         sent = []
         send_lines = lambda do |script|
@@ -182,13 +251,13 @@ class Page6Test < Minitest::Test
             sent.last.grep_v(ignore || /\A\z/).each do |line|
                 case line
                 when /\ARemove-Button 6 (\d+)\z/ then rows.delete($1.to_i)
-                when /\AAdd-Button 6 (\d+) (\d+)\z/ then rows[$1.to_i] = live.find($2)
+                when /\AAdd-Button 6 (\d+) (\d+)\z/ then rows[$1.to_i] = show.find($2)
                 when /\ASet-Macro (\d+) \d+ (.+)\z/ then macros[$1.to_i] = $2.delete("'").split(",")
                 end
             end
         end
         LightingPC.stub(:run, send_lines) do
-            LightingPC.stub(:read, -> { with_page(live, rows, macros) }) do
+            LightingPC.stub(:read, -> { with_page(show, rows, macros) }) do
                 LightingPC.stub(:sleep, nil) { yield sent }
             end
         end
@@ -212,10 +281,10 @@ class Page6Test < Minitest::Test
         end
     end
 
-    def cli(*args)
+    def cli(*args, page: "page6-2026-12-27-live")
         fake = <<~RUBY
             require "#{File.expand_path("../page6/lighting_pc", __dir__)}"
-            LightingPC.define_singleton_method(:read) { Show.new(JSON.parse(File.read("#{__dir__}/fixtures/page6-2026-12-27-live.json"))) }
+            LightingPC.define_singleton_method(:read) { Show.new(JSON.parse(File.read("#{__dir__}/fixtures/#{page}.json"))) }
             LightingPC.define_singleton_method(:run) { |_| raise "SENT" }
         RUBY
         Dir.mktmpdir do |dir|

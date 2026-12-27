@@ -19,4 +19,6 @@ General order of operations:
 secrets ./onyx-page6 plan 86380456 --song "Battle Belongs=Misc Green:fast"
 ```
 
-`plan` only prints. `apply` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.
+`releases` points each slot's release at the slot before it, for after someone fills slots by hand.
+
+`plan` only prints. `apply`, `releases` and `restore` need `--yes` to write, and save or need a snapshot of the page. Nothing here fires a cue.

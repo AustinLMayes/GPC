@@ -34,13 +34,11 @@ class Flow
     end
 
     def macros
-        before = nil
-        built.each_with_object({}) do |slot, res|
-            lines = res[slot.id] ||= [Macros.trigger(slot.seg, cue: nil)]
-            lines << Macros.trigger(@show.find("REL UTILITY"), cue: nil) if before.nil?
-            lines << Macros.release(before.id) unless before.nil? || before.id == slot.id
-            lines.uniq!
-            before = slot
+        before = Show.releases(built.map(&:id))
+        built.to_h do |slot|
+            lines = [Macros.trigger(slot.seg, cue: nil)]
+            lines << Macros.trigger(@show.find("REL UTILITY"), cue: nil) if slot.id == built.first.id
+            [slot.id, lines + before.fetch(slot.id, []).map { |id| Macros.release(id) }]
         end
     end
 

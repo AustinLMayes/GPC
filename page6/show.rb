@@ -6,13 +6,23 @@ class Show
     CUELIST_SETUP = 100
     SEGMENT_CONFIG = 200
 
+    RELEASE = /\ARELEASE IntList (\d+)\z/
+
     attr_reader :data, :rows
+
+    def self.releases(ids)
+        ids.each_cons(2).reject { |before, id| before == id }.group_by(&:last).transform_values { |pairs| pairs.map(&:first).uniq }
+    end
 
     def initialize(data)
         @data = data
         @rows = data["MatrixV2"].map { |row| Onyx::Matrix.from_row(row) }.to_h { |m| [m.matrix_pos_x, m.matrix_cue_list_id] }
         @cuelists = data["CueListsV3"].map { |row| Onyx::Cuelist.from_row(row) }.to_h { |c| [c.cue_list_id, c] }
         @cues = data["CueValuesV3"].map { |row| Onyx::Cue.from_row(row) }.to_h { |c| [[c.cue_list_id, c.cue_id], c] }
+    end
+
+    def slots
+        rows.except(LAST_X).sort.to_h
     end
 
     def find(ident)
@@ -51,7 +61,8 @@ class Show
         lines(cue(id, CUELIST_SETUP)) == ["SELECT IntList #{id}", "SELECTMAIN IntList #{id}"]
     end
 
-    def macros_match?(id, lines)
+    def macros_match?(id, lines, exact: false)
+        return macros(id).sort == lines.sort if exact
         [macros(id), lines].map { |l| l.reject { |line| dead_release?(line) }.sort }.uniq.size == 1
     end
 
@@ -71,7 +82,7 @@ class Show
     end
 
     def dead_release?(line)
-        id = line[/\ARELEASE IntList (\d+)\z/, 1]
+        id = line[RELEASE, 1]
         !id.nil? && !exists?(id.to_i)
     end
 end
