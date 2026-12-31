@@ -64,6 +64,8 @@ class PlanDiffTest < Minitest::Test
         @after[:items].insert(25, new_item("new", "Gratitude", "song", "B"))
         assert_equal ["Gratitude added, key B", "the order was added 2 more times"], texts(single, @after)
         assert_equal ["Gratitude taken out", "2 extra copies of the order were taken out"], texts(@after, single)
+        @after[:items][25] = new_item("new", "Offertory Song", "item")
+        assert_equal ["Offertory Song added", "the order was added 2 more times"], texts(single, @after)
     end
 
     def test_the_filled_order_leaving_a_blank_one_names_its_songs
@@ -73,6 +75,13 @@ class PlanDiffTest < Minitest::Test
         added = texts(blank, @after)
         assert_equal ["Only King Forever added, key C", "the order was added again"], [added.first, added.last]
         assert_equal 6, added.size
+    end
+
+    def test_a_song_taken_out_pushes_even_while_songs_are_waited_for
+        @after[:items].reject! { |i| i[:id] == SONG }
+        [:waiting, { SONG => ["25234661", nil] }].each do |announced|
+            assert_equal [["You Deserve The Glory taken out", true]], lines(announced: announced).map(&:to_a)
+        end
     end
 
     def test_part_of_the_order_isnt_a_copy

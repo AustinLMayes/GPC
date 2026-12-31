@@ -58,8 +58,8 @@ class PlanWatch
 
         lines = PlanDiff.lines(entry[:copy], copy, announced: entry[:songs_heard] ? {} : songs)
         lines.empty? ? puts("#{day}: no change") : tell(entry, day, lines)
+        entry[:songs_heard] ||= songs.is_a?(Hash) && songs.any? && !copy[:items].equal?(entry[:copy][:items])
         entry[:copy] = copy
-        entry[:songs_heard] ||= songs.is_a?(Hash) && songs.any?
         save
     rescue StandardError => e
         puts "Plan #{plan[:plan_id]} couldn't be checked: #{e.class} #{e.message}"
@@ -129,7 +129,7 @@ class PlanBoard
     def tell(thread, what, body, push)
         out, status = Open3.capture2e("ax", "tell", "--kind", "notify", "--board", "--thread", thread, "--replace",
             *("--quiet" unless push), "--what", what, "--body-file", "-", stdin_data: body)
-        raise "ax tell failed: #{out.strip}" unless status.success? && out.include?("on the Now board") && !out.include?("already")
+        raise "ax tell failed: #{out.strip}" unless status.success? && out.match?(/^notify: on the Now board/)
 
         puts "#{push ? "Pushed" : "Card only"}: #{what}"
     end

@@ -250,6 +250,16 @@ class PlanWatchTest < Minitest::Test
         assert_equal [false, true, true, true], told.map(&:last)
     end
 
+    def test_a_look_with_no_items_doesnt_use_up_the_announcement
+        look
+        item("You Deserve The Glory")["key_name"] = "Db"
+        @announced = { ID => SongWatch.announced(PCO.plan_copy(TYPE, ID)[:items]) }
+        @plan["plan"]["data"]["attributes"]["items_count"] = 0
+        look(changed: { "#{PLAN}/items" => empty })
+        look
+        assert_equal [false], told.map(&:last)
+    end
+
     def test_one_missing_part_is_a_failed_read_even_when_the_plan_isnt_listed
         look
         good = File.read(@state)
@@ -260,8 +270,19 @@ class PlanWatchTest < Minitest::Test
         end
         @listed = true
         assert look(changed: { PLAN => gone }).failed
+        @listed = false
+        assert look(changed: { PLAN => ->(_) { raise Faraday::TimeoutError } }).failed
         assert_empty told
         assert_equal good, File.read(@state)
+    end
+
+    def test_waiting_for_songs_doesnt_use_up_the_announcement
+        @announced = { ID => :waiting }
+        2.times { look }
+        item("You Deserve The Glory")["key_name"] = "Db"
+        @announced = { ID => SongWatch.announced(PCO.plan_copy(TYPE, ID)[:items]) }
+        look
+        assert_equal [false], told.map(&:last)
     end
 
     def test_a_deleted_plans_card_that_doesnt_go_out_is_tried_again
@@ -314,7 +335,7 @@ class PlanWatchTest < Minitest::Test
     def test_the_board_replaces_its_card_and_is_quiet_only_when_nothing_pushes
         argv = %w[ax tell --kind notify --board --thread plan/1 --replace]
         [[true, []], [false, ["--quiet"]]].each do |push, quiet|
-            calls = with_ax("notify: on the Now board\n", 0) { |board| board.tell("plan/1", "Sunday: x", "- x", push) }
+            calls = with_ax("warning: already initialized constant X\nnotify: on the Now board\n", 0) { |board| board.tell("plan/1", "Sunday: x", "- x", push) }
             assert_equal [[[*argv, *quiet, "--what", "Sunday: x", "--body-file", "-"], { stdin_data: "- x" }]], calls
         end
     end

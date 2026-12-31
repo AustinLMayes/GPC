@@ -7,7 +7,7 @@ module PlanDiff
     Line = Struct.new(:text, :push)
 
     PRODUCTION = /\A(audio|visuals|cams)\b|sound|light|propresenter|video|camera/i
-    BLANK_SONG = /\bsong(\s+(\d+|reprise))?\z/i
+    BLANK_SONG = /\A((opening )?worship )?song(\s+(\d+|reprise))?\z/i
     A_COPY = 5
     MOST_OF_IT = 0.8
     A_FEW = 3
