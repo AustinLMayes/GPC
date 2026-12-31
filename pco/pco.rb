@@ -90,6 +90,13 @@ module PCO
         }
     end
 
+    def plan?(service_type_id, plan_id)
+        pco_api.services.v2.service_types[service_type_id].plans[plan_id].get
+        true
+    rescue PCO::API::Errors::NotFound
+        false
+    end
+
     def plan_copy(service_type_id, plan_id)
         plan = pco_api.services.v2.service_types[service_type_id].plans[plan_id]
         attrs = plan.get["data"]["attributes"]
@@ -169,6 +176,7 @@ module PCO
             id: item["id"],
             title: attrs["title"].to_s.strip,
             item_type: attrs["item_type"],
+            song_id: item.dig("relationships", "song", "data", "id"),
             key_name: attrs["key_name"].presence,
             arrangement: arrangement&.dig("name"),
             sequence: sequence.presence && sequence.map { |part| part.values_at("label", "number").join(" ").strip }.join(", "),

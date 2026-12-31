@@ -7,14 +7,16 @@ module PlanDiff
     Line = Struct.new(:text, :push)
 
     PRODUCTION = /\A(audio|visuals|cams)\b|sound|light|propresenter|video|camera/i
+    BLANK_SONG = /\bsong(\s+(\d+|reprise))?\z/i
     A_COPY = 5
+    MOST_OF_IT = 0.8
     A_FEW = 3
     LONGEST_NOTE = 160
 
     def lines(before, after, announced: {})
-        pairs, removed, added = match(before[:items], after[:items]) { |item| [plain(item[:title]), item[:item_type]] }
-        known = pairs.map { |_, new| plain(new[:title]) }
-        added_lines(after[:items], added, known, announced) + removed_lines(before[:items], removed, known, announced) +
+        pairs, removed, added = match(before[:items], after[:items]) { |item| row(item) }
+        kept = pairs.map(&:last)
+        added_lines(after[:items], added, kept, announced) + removed_lines(before[:items], removed, kept, announced) +
             moved(before[:items], after[:items], pairs) + times(before[:times], after[:times]) +
             pairs.flat_map { |old, new| item(old, new, after[:items], announced) } + title(before, after) +
             notes(before[:notes], after[:notes]) + people(before[:people], after[:people])
@@ -34,27 +36,25 @@ module PlanDiff
         [pairs, removed, added]
     end
 
-    def added_lines(items, added, known, announced)
-        if known.empty? && added.size >= A_COPY
-            return songs_added(added, items, announced) + [Line.new("the order was added, #{added.size} items", true)]
-        end
+    def added_lines(items, added, kept, announced)
+        copies, rest = split_copies(items, added, kept)
+        songs, others = rest.partition { |item| song?(item) }
+        said = songs.map { |item| Line.new("#{item[:title]} added, #{key_words(item)}", !announced?(item, items, announced)) }
+        return said << Line.new("the order was added, #{added.size} items", true) if kept.empty? && added.size >= A_COPY
 
-        copies, rest = split_copies(items, added, known)
-        songs, others = rest.partition { |item| item[:item_type] == "song" }
-        songs_added(songs, items, announced) + bunch(others, "added") +
-            copies.map { |times| Line.new(times == 1 ? "the order was added again" : "the order was added #{times} more times", true) }
+        said += bunch(others, "added")
+        said << Line.new(copies == 1 ? "the order was added again" : "the order was added #{copies} more times", true) if copies > 0
+        said
     end
 
-    def removed_lines(items, removed, known, announced)
-        copies, rest = split_copies(items, removed, known)
+    def removed_lines(items, removed, kept, announced)
+        copies, rest = split_copies(items, removed, kept)
         placeholders, rest = rest.partition { |item| item[:title].match?(SongWatch::PLACEHOLDER) }
-        bunch(rest, "taken out") + placeholders.map { |item| Line.new("#{item[:title]} taken out", announced == {}) } +
-            copies.map { |times| Line.new(times == 1 ? "an extra copy of the order was taken out" : "#{times} extra copies of the order were taken out", true) }
-    end
-
-    def songs_added(added, items, announced)
-        added.select { |item| item[:item_type] == "song" }
-            .map { |item| Line.new("#{item[:title]} added, #{key_words(item)}", !announced?(item, items, announced)) }
+        songs, others = rest.partition { |item| song?(item) }
+        said = songs.map { |item| Line.new("#{item[:title]} taken out", true) } + bunch(others, "taken out") +
+            placeholders.map { |item| Line.new("#{item[:title]} taken out", announced == {}) }
+        said << Line.new(copies == 1 ? "an extra copy of the order was taken out" : "#{copies} extra copies of the order were taken out", true) if copies > 0
+        said
     end
 
     def bunch(items, verb)
@@ -63,19 +63,26 @@ module PlanDiff
         [Line.new("#{items.size} items #{verb}: #{few(items)}", true)]
     end
 
-    def split_copies(items, changed, known)
+    def split_copies(items, changed, kept)
+        kept_rows = kept.map { |item| row(item) }
+        order = kept.reject { |item| song?(item) || blank_song?(item) }.map { |item| row(item) }.uniq
+        return [0, changed] if order.size < A_COPY
+
         ids = changed.map { |item| item[:id] }
         runs = items.chunk_while { |a, b| ids.include?(a[:id]) == ids.include?(b[:id]) }.select { |run| ids.include?(run.first[:id]) }
         found = runs.filter_map do |run|
-            2.times { run = run.drop_while { |item| !known.include?(plain(item[:title])) }.reverse }
-            titles = run.map { |item| plain(item[:title]) }
-            next if titles.size < A_COPY || titles.count { |title| known.include?(title) } < titles.size * 0.6
-
-            size = (A_COPY..titles.size).find { |n| (titles.size % n).zero? && titles.each_slice(n).uniq.one? }
-            [titles.size / size, run]
+            spare = run.select { |item| kept_rows.include?(row(item)) || blank_song?(item) }
+            seen = spare.map { |item| row(item) }.tally.slice(*order)
+            [seen.values.tally.max_by(&:last).first, spare] if seen.size >= order.size * MOST_OF_IT
         end
-        [found.map(&:first), changed - found.flat_map(&:last)]
+        [found.sum(&:first), changed - found.flat_map(&:last)]
     end
+
+    def row(item) = [plain(item[:title]), item[:item_type]]
+
+    def song?(item) = item[:item_type] == "song"
+
+    def blank_song?(item) = item[:item_type] == "item" && item[:title].match?(BLANK_SONG)
 
     def moved(before, after, pairs)
         old_places, places = [before, after].map { |items| items.each_with_index.to_h { |item, i| [item[:id], i] } }
@@ -97,9 +104,9 @@ module PlanDiff
 
     def item(old, new, items, announced)
         quiet = announced?(new, items, announced)
-        song = new[:item_type] == "song"
         if plain(old[:title]) != plain(new[:title])
-            return [Line.new("#{old[:title]} is now #{new[:title]}#{", #{key_words(new)}" if song}", !quiet)]
+            said = [Line.new("#{old[:title]} is now #{new[:title]}#{", #{key_words(new)}" if song?(new)}", !quiet)]
+            return said + item_notes(old, new)
         end
 
         said = []
@@ -109,16 +116,21 @@ module PlanDiff
         elsif old[:sequence] != new[:sequence]
             said << Line.new("#{new[:title]} verses and choruses are in a new order", true)
         end
+        said + item_notes(old, new)
+    end
+
+    def item_notes(old, new)
         written = new[:notes] - old[:notes]
-        said += written.map { |note| Line.new("#{new[:title]} note: #{short(note)}", song) }
-        said << Line.new("a note was taken off #{new[:title]}", song) if written.empty? && old[:notes].size > new[:notes].size
-        said
+        return written.map { |note| Line.new("#{new[:title]} note: #{short(note)}", song?(new)) } if written.any?
+        return [] if old[:notes].size <= new[:notes].size
+
+        [Line.new("a note was taken off #{new[:title]}", song?(new))]
     end
 
     def announced?(item, items, announced)
         return SongWatch.song_items(items).any? { |song| song[:id] == item[:id] } if announced == :waiting
 
-        announced.key?(item[:id]) && announced[item[:id]] == item[:key_name]
+        announced[item[:id]] == SongWatch.heard_as(item)
     end
 
     def key(name) = name.sub(/\A([A-G])b/, '\1 flat').sub(/\A([A-G])#/, '\1 sharp').sub(/m\z/, " minor")
@@ -134,9 +146,16 @@ module PlanDiff
 
     def times(before, after)
         pairs, removed, added = match(before, after) { |time| time.values_at(:type, :name) }
-        pairs.flat_map { |old, new| [time_change(old, new, :starts_at, "starts"), time_change(old, new, :ends_at, "ends")].compact } +
+        pairs.flat_map { |old, new| [time_kind(old, new), time_change(old, new, :starts_at, "starts"), time_change(old, new, :ends_at, "ends")].compact } +
             added.map { |time| Line.new("#{time_name(time)} added, #{day_and_clock(time[:starts_at])}", true) } +
             removed.map { |time| Line.new("#{time_name(time)} on #{day_and_clock(time[:starts_at])} was taken off", true) }
+    end
+
+    def time_kind(old, new)
+        return if old.values_at(:type, :name) == new.values_at(:type, :name)
+        return Line.new("#{time_name(old)} is now called #{time_name(new)}", true) if time_name(old) != time_name(new)
+
+        Line.new("#{time_name(new)} was listed as #{old[:type]} and is #{new[:type]} now", true)
     end
 
     def time_change(old, new, edge, verb)
@@ -184,7 +203,7 @@ module PlanDiff
         said << Line.new("#{new[:name]} moved from #{spot(old)} to #{spot(new)}", push) if spot(old) != spot(new)
         return said if old[:status] == new[:status]
 
-        words = status(new) ? "#{status(new)} #{spot(new)}" : "hasn't confirmed #{spot(new)} any more"
+        words = status(new) ? "#{status(new)} #{spot(new)}" : "is unconfirmed for #{spot(new)} now"
         said << Line.new("#{new[:name]} #{words}", push)
     end
 

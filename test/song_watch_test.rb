@@ -35,7 +35,8 @@ class SongWatchTest < Minitest::Test
 
     def test_every_copy_of_a_song_is_remembered_with_the_key_it_was_announced_in
         items = template(item("First", "song", "G"), item("First", "song"), item("Song 2")).each_with_index.map { |entry, i| entry.merge(id: i.to_s) }
-        assert_equal({ "1" => "G", "2" => nil }, SongWatch.announced(items))
+        assert_equal({ "1" => ["First", "G"], "2" => ["First", nil] }, SongWatch.announced(items))
+        assert_equal ["25", "G"], SongWatch.heard_as(items[1].merge(song_id: "25"))
     end
 
     def test_fewer_songs_are_ready_once_no_placeholder_is_left

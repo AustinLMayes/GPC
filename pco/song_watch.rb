@@ -29,7 +29,9 @@ module SongWatch
         found.size >= SONGS || (found.any? && items.none? { |item| item[:title].match?(PLACEHOLDER) })
     end
 
-    def announced(items) = song_items(items).to_h { |item| [item[:id], item[:key_name]] }
+    def announced(items) = song_items(items).to_h { |item| [item[:id], heard_as(item)] }
+
+    def heard_as(item) = [item[:song_id] || item[:title], item[:key_name]]
 end
 
 if $PROGRAM_NAME == __FILE__

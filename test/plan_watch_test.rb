@@ -2,6 +2,7 @@ ENV["TZ"] = "America/Chicago"
 gem "minitest", "< 6"
 ENV["MT_NO_PLUGINS"] = "1"
 require "minitest/autorun"
+require "minitest/mock"
 require "tmpdir"
 require_relative "saved_plan"
 require_relative "../pco/plan_watch"
@@ -220,12 +221,115 @@ class PlanWatchTest < Minitest::Test
         File.write(file, JSON.generate("1" => nil, "2" => { "9" => "G" }))
         File.utime(NOW, NOW, file)
         assert_equal({ "1" => :waiting, "2" => { "9" => "G" } }, PlanWatch.announced(file, NOW + 3600))
-        assert_equal({ "2" => { "9" => "G" } }, PlanWatch.announced(file, NOW + 4 * 3600))
+        assert_equal({ "2" => { "9" => "G" } }, PlanWatch.announced(file, NOW + 13 * 3600))
     end
 
-    def test_night_is_ten_to_seven
-        quiet = %w[21:59 22:00 23:30 00:00 06:59 07:00].select { |at| PlanWatch.night?(Time.parse("2026-12-30 #{at}")) }
-        assert_equal %w[22:00 23:30 00:00 06:59], quiet
+    def test_a_change_overnight_waits_for_seven
+        look
+        item("You Deserve The Glory")["key_name"] = "Db"
+        good = File.read(@state)
+        %w[2026-12-30T22:00 2026-12-30T23:30 2026-12-31T00:00 2026-12-31T06:59].each { |at| look(now: Time.parse(at)) }
+        assert_empty told
+        assert_equal good, File.read(@state)
+        look(now: Time.parse("2026-12-31T07:00"))
+        assert_equal 1, told.size
+    end
+
+    def test_the_song_watchers_announcement_covers_only_the_first_look_after_it
+        look
+        item("You Deserve The Glory")["key_name"] = "Db"
+        sung = SongWatch.announced(PCO.plan_copy(TYPE, ID)[:items])
+        @announced = { ID => JSON.parse(JSON.generate(sung)) }
+        look
+        item("You Deserve The Glory")["key_name"] = "E"
+        look
+        item("You Deserve The Glory")["key_name"] = "Db"
+        look
+        item("You Deserve The Glory")["title"] = "Gratitude"
+        look
+        assert_equal [false, true, true, true], told.map(&:last)
+    end
+
+    def test_one_missing_part_is_a_failed_read_even_when_the_plan_isnt_listed
+        look
+        good = File.read(@state)
+        gone = ->(_) { raise PCO::API::Errors::NotFound.allocate }
+        [true, false].each do |listed|
+            @listed = listed
+            assert look(changed: { "#{PLAN}/team_members" => gone }).failed
+        end
+        @listed = true
+        assert look(changed: { PLAN => gone }).failed
+        assert_empty told
+        assert_equal good, File.read(@state)
+    end
+
+    def test_a_deleted_plans_card_that_doesnt_go_out_is_tried_again
+        look
+        @listed = false
+        gone = ->(_) { raise PCO::API::Errors::NotFound.allocate }
+        @board.down = true
+        assert look(changed: { PLAN => gone }).failed
+        assert_equal 1, kept.size
+        @board.down = false
+        look(changed: { PLAN => gone })
+        assert_equal 1, told.size
+    end
+
+    def test_a_page_that_stops_short_is_a_failed_read
+        look
+        first = ->(params) { @plan["items"].merge("data" => params[:offset].zero? ? items.first(20) : []) }
+        assert look(changed: { "#{PLAN}/items" => first }).failed
+        assert_empty told
+    end
+
+    def test_people_and_notes_the_plan_counts_but_doesnt_send_are_a_failed_read
+        @plan["notes"] = { "data" => [@plan["a_plan_note"]], "meta" => { "total_count" => 1 } }
+        @plan["plan"]["data"]["attributes"]["plan_notes_count"] = 1
+        look
+        assert look(changed: { "#{PLAN}/notes" => empty }).failed
+        assert look(changed: { "#{PLAN}/team_members" => empty }).failed
+        assert_empty told
+    end
+
+    def test_what_is_only_for_the_card_stays_out_of_a_pushed_headline
+        look
+        item("You Deserve The Glory")["key_name"] = "Db"
+        item("Welcome")["description"] = "Greet the <new> kids"
+        look
+        assert_equal [["Sunday: You Deserve The Glory key set to D flat; 1 more change", true]], told
+        assert_includes @board.told.first[2], "- Welcome note: Greet the new kids"
+    end
+
+    def with_ax(out, code)
+        calls = []
+        answer = lambda do |*argv, **options|
+            calls << [argv, options]
+            [out, Struct.new(:success?).new(code.zero?)]
+        end
+        Open3.stub(:capture2e, answer) { capture_io { yield PlanBoard.new } }
+        calls
+    end
+
+    def test_the_board_replaces_its_card_and_is_quiet_only_when_nothing_pushes
+        argv = %w[ax tell --kind notify --board --thread plan/1 --replace]
+        [[true, []], [false, ["--quiet"]]].each do |push, quiet|
+            calls = with_ax("notify: on the Now board\n", 0) { |board| board.tell("plan/1", "Sunday: x", "- x", push) }
+            assert_equal [[[*argv, *quiet, "--what", "Sunday: x", "--body-file", "-"], { stdin_data: "- x" }]], calls
+        end
+    end
+
+    def test_a_card_ax_didnt_put_up_raises
+        [["ax tell: the store is busy", 1], ["notify: already on the Now board since 2026-12-30, so nothing was added", 0]].each do |out, code|
+            assert_raises(RuntimeError) { with_ax(out, code) { |board| board.tell("plan/1", "x", "x", true) } }
+        end
+    end
+
+    def test_whether_a_card_is_still_up
+        { "queued:   (2026-12-30)" => [0, true], "already shipped:   via done (2026-12-30)" => [0, false], "not queued" => [1, false] }.each do |out, (code, up)|
+            with_ax(out, code) { |board| assert_equal up, board.up?("plan/1") }
+        end
+        assert_raises(RuntimeError) { with_ax("ax queue has: the store is busy", 1) { |board| board.up?("plan/1") } }
     end
 
     def test_a_far_off_day_has_its_date_and_two_on_one_day_have_names

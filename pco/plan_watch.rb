@@ -11,11 +11,9 @@ class PlanWatch
     MORNING = 7
     NIGHT = 22
     SECTIONS = %i[items times people].freeze
-    SONGS_FRESH = 3 * 3600
+    SONGS_FRESH = 12 * 3600
     HEADLINE = 3
     LONGEST_CARD = 40
-
-    def self.night?(now) = now.hour >= NIGHT || now.hour < MORNING
 
     def self.announced(file, now)
         return {} unless File.exist?(file)
@@ -33,6 +31,8 @@ class PlanWatch
     end
 
     def run
+        return puts("Nothing goes out before #{MORNING}:00, so the next look is then") if night? && !@dry_run
+
         plans = PCO.upcoming(@now, @now + DAYS * 86_400)
         @entries.select! { |entry| Time.parse(entry[:copy][:service_at]) > @now }
         plans += @entries.map { |entry| entry[:copy] }.reject { |copy| plans.any? { |plan| plan[:plan_id] == copy[:plan_id] } }
@@ -42,27 +42,34 @@ class PlanWatch
 
     private
 
+    def night? = @now.hour >= NIGHT || @now.hour < MORNING
+
     def look(plan, plans)
         entry = @entries.find { |e| e[:copy][:plan_id] == plan[:plan_id] }
+        return deleted(entry, plans) if entry && plan.equal?(entry[:copy]) && !PCO.plan?(plan[:service_type_id], plan[:plan_id])
+
         copy = read(plan, entry && entry[:copy])
         day = day(copy, plans)
+        songs = @announced.fetch(plan[:plan_id], {})
         if entry.nil?
-            @entries << { copy: copy, said: [] }
+            @entries << { copy: copy, said: [], songs_heard: songs.is_a?(Hash) && songs.any? }
             return puts "#{day}: first look, #{copy[:items].size} items and #{copy[:people].size} people"
         end
 
-        lines = PlanDiff.lines(entry[:copy], copy, announced: @announced.fetch(plan[:plan_id], {}))
+        lines = PlanDiff.lines(entry[:copy], copy, announced: entry[:songs_heard] ? {} : songs)
         lines.empty? ? puts("#{day}: no change") : tell(entry, day, lines)
         entry[:copy] = copy
+        entry[:songs_heard] ||= songs.is_a?(Hash) && songs.any?
         save
-    rescue PCO::API::Errors::NotFound
-        return if entry.nil?
-
-        tell(entry, day(entry[:copy], plans), [PlanDiff::Line.new("the whole plan was deleted", true)])
-        @entries.delete(entry)
     rescue StandardError => e
         puts "Plan #{plan[:plan_id]} couldn't be checked: #{e.class} #{e.message}"
         @failed = true
+    end
+
+    def deleted(entry, plans)
+        tell(entry, day(entry[:copy], plans), [PlanDiff::Line.new("the whole plan was deleted", true)])
+        @entries.delete(entry)
+        save
     end
 
     def read(plan, good)
@@ -76,14 +83,15 @@ class PlanWatch
     end
 
     def tell(entry, day, lines)
-        lines = lines.partition(&:push).flatten
-        texts = lines.map { |line| line.text.delete("<>") }
+        pushed, quiet = lines.partition(&:push).map { |some| some.map { |line| line.text.delete("<>") } }
+        texts = pushed + quiet
         thread = "plan/#{entry[:copy][:plan_id]}"
         earlier = @board.up?(thread) ? entry[:said] : []
-        more = texts.size - HEADLINE
-        headline = [*texts.first(HEADLINE), *("#{more} more change#{"s" if more > 1}" if more > 0)].join("; ")
+        first = (pushed.any? ? pushed : quiet).first(HEADLINE)
+        more = texts.size - first.size
+        headline = [*first, *("#{more} more change#{"s" if more > 1}" if more > 0)].join("; ")
         body = [bullets(texts), *(["Before that:", bullets(earlier)] if earlier.any?)].join("\n\n")
-        @board.tell(thread, "#{day}: #{headline}", body, lines.any?(&:push))
+        @board.tell(thread, "#{day}: #{headline}", body, pushed.any?)
         entry[:said] = (texts + earlier).first(LONGEST_CARD)
     end
 
@@ -111,12 +119,17 @@ class PlanWatch
 end
 
 class PlanBoard
-    def up?(thread) = Open3.capture2e("ax", "queue", "has", "--thread", thread).first.match?(/^queued:/)
+    def up?(thread)
+        out, status = Open3.capture2e("ax", "queue", "has", "--thread", thread)
+        raise "ax queue has failed: #{out.strip}" unless status.success? || out.match?(/^not queued/)
+
+        out.match?(/^queued:/)
+    end
 
     def tell(thread, what, body, push)
         out, status = Open3.capture2e("ax", "tell", "--kind", "notify", "--board", "--thread", thread, "--replace",
             *("--quiet" unless push), "--what", what, "--body-file", "-", stdin_data: body)
-        raise "ax tell failed: #{out.strip}" unless status.success?
+        raise "ax tell failed: #{out.strip}" unless status.success? && out.include?("on the Now board") && !out.include?("already")
 
         puts "#{push ? "Pushed" : "Card only"}: #{what}"
     end
@@ -141,10 +154,6 @@ if $PROGRAM_NAME == __FILE__
     end.parse!
 
     now = Time.now
-    if PlanWatch.night?(now) && !options[:dry_run]
-        puts "Nothing goes out before #{PlanWatch::MORNING}:00, so the next look is then"
-        exit
-    end
     board = options[:dry_run] ? DryBoard.new : PlanBoard.new
     watch = PlanWatch.new(options[:state], PlanWatch.announced(options[:songs], now), board, now: now, dry_run: options[:dry_run])
     watch.run

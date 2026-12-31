@@ -59,6 +59,65 @@ class PlanDiffTest < Minitest::Test
         assert_equal ["Gratitude added, key B", "the order was added 2 more times"], texts(single, @after)
     end
 
+    def test_a_song_in_the_middle_of_a_copy_still_has_its_own_line
+        single = @after.merge(items: @after[:items].first(18))
+        @after[:items].insert(25, new_item("new", "Gratitude", "song", "B"))
+        assert_equal ["Gratitude added, key B", "the order was added 2 more times"], texts(single, @after)
+        assert_equal ["Gratitude taken out", "2 extra copies of the order were taken out"], texts(@after, single)
+    end
+
+    def test_the_filled_order_leaving_a_blank_one_names_its_songs
+        blank = @after.merge(items: @after[:items].drop(18))
+        songs = ["Only King Forever", "None Like Jehovah", "God I'm Just Grateful", "Worthy Of My Song", "You Deserve The Glory"]
+        assert_equal [*songs.map { |song| "#{song} taken out" }, "an extra copy of the order was taken out"], texts(@after, blank)
+        added = texts(blank, @after)
+        assert_equal ["Only King Forever added, key C", "the order was added again"], [added.first, added.last]
+        assert_equal 6, added.size
+    end
+
+    def test_part_of_the_order_isnt_a_copy
+        @after[:items].slice!(7, 7)
+        assert_equal ["None Like Jehovah taken out", "God I'm Just Grateful taken out", "Announcements taken out", "Offering taken out",
+                      "Children's Dismissal taken out", "Corporate Worship section taken out", "Call To Worship taken out"], texts
+    end
+
+    def test_a_prayer_night_with_repeated_headers_counts_its_copies
+        night = [%w[Preservice\ Experience header], %w[Preservice\ Experience item], %w[CORPORATE\ WORSHIP header], %w[Song\ 1 item], %w[PRAYER header],
+                 %w[Opening\ Prayer/Exhortation item], %w[CORPORATE\ WORSHIP header], %w[Song\ 2 item], %w[PERSONAL\ PRAYER\ TIME header], %w[Dismissal item]]
+        copies = ->(n) { @before.merge(items: Array.new(n) { |i| night.each_with_index.map { |(title, type), j| new_item("#{i}-#{j}", title, type) } }.flatten) }
+        assert_equal ["the order was added again"], texts(copies.(1), copies.(2))
+        assert_equal ["the order was added 2 more times"], texts(copies.(1), copies.(3))
+        assert_equal ["2 extra copies of the order were taken out"], texts(copies.(3), copies.(1))
+    end
+
+    def test_a_note_written_with_a_new_name_is_said_too
+        item(KEYED).merge!(title: "Gratitude", notes: ["Person: Worship Team", "Soloist: Avery Ash"])
+        assert_equal ["Only King Forever is now Gratitude, key C", "Gratitude note: Soloist: Avery Ash"], texts
+    end
+
+    def test_a_time_with_a_new_name_or_kind
+        rehearsal = @after[:times].find { |t| t[:type] == "rehearsal" }
+        rehearsal[:type] = "other"
+        assert_said "Worship Team Rehearsal and Sound Check was listed as rehearsal and is other now", push: true
+        rehearsal[:name] = "Tech Run"
+        assert_said "Worship Team Rehearsal and Sound Check is now called Tech Run", push: true
+    end
+
+    def test_the_plans_own_title_is_a_card_only
+        @after = @after.merge(title: "Vision Sunday")
+        assert_said "the plan is called Vision Sunday now", push: false
+    end
+
+    def test_leaving_a_production_spot_pushes_and_going_back_to_unconfirmed_says_so
+        who = person("VISUALS - Lighting")
+        who[:status] = "U"
+        assert_said "#{who[:name]} is unconfirmed for Lighting now", push: true
+        @after = sunday
+        who = person("VISUALS - Lighting")
+        who[:position] = "STAGE - Stage Hand"
+        assert_said "#{who[:name]} moved from Lighting to Stage Hand", push: true
+    end
+
     def test_a_copy_swapped_for_an_identical_one_says_nothing
         @after[:items].last(16).each { |i| i[:id] = "again-#{i[:id]}" }
         assert_empty lines
@@ -222,16 +281,17 @@ class PlanDiffTest < Minitest::Test
         @after[:items] = [new_item("h", "CORPORATE WORSHIP", "header"), new_item("g", "Gratitude", "song", "B"), new_item("p", "Dismissal")]
         assert_equal [["Gratitude added, key B", true], ["Song 1 taken out", true]], lines.map(&:to_a)
         assert_equal [false, false], lines(announced: :waiting).map(&:push)
-        assert_equal [false, false], lines(announced: { "g" => "B" }).map(&:push)
-        assert_equal [true, false], lines(announced: { "g" => "A" }).map(&:push)
+        assert_equal [false, false], lines(announced: { "g" => ["Gratitude", "B"] }).map(&:push)
+        assert_equal [true, false], lines(announced: { "g" => ["Gratitude", "A"] }).map(&:push)
+        assert_equal [true, false], lines(announced: { "g" => ["Goodness Of God", "B"] }).map(&:push)
     end
 
     def test_a_key_already_announced_doesnt_push_again_but_a_later_one_does
         item(SONG)[:key_name] = "Db"
-        assert_equal [false], lines(announced: { SONG => "Db" }).map(&:push)
+        assert_equal [false], lines(announced: { SONG => ["25234661", "Db"] }).map(&:push)
         @before, @after = @after, sunday
         item(SONG)[:key_name] = "D"
-        assert_equal [true], lines(announced: { SONG => "Db" }).map(&:push)
+        assert_equal [true], lines(announced: { SONG => ["25234661", "Db"] }).map(&:push)
     end
 
     def test_an_order_change_still_pushes_while_songs_are_waited_for
