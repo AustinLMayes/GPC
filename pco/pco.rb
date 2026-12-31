@@ -4,6 +4,7 @@ require "pco_api"
 require "common"
 require_relative "section"
 require 'active_support/time'
+require 'active_support/core_ext/object/blank'
 
 module PCO
     extend self
@@ -89,6 +90,29 @@ module PCO
         }
     end
 
+    def plan_copy(service_type_id, plan_id)
+        plan = pco_api.services.v2.service_types[service_type_id].plans[plan_id]
+        attrs = plan.get["data"]["attributes"]
+        items, included = every_page(plan.items, include: "arrangement,item_notes")
+        times, = every_page(plan.plan_times)
+        notes, = every_page(plan.notes)
+        people, teams = every_page(plan.team_members, include: "team")
+        { "items_count" => items, "plan_notes_count" => notes, "plan_people_count" => people }.each do |count, found|
+            raise "#{count} is #{attrs[count]} but none came back" if found.empty? && attrs[count].to_i > 0
+        end
+        teams = teams.to_h { |team| [team["id"], team["attributes"]["name"]] }
+        {
+            plan_id: plan_id.to_s,
+            service_type_id: service_type_id.to_s,
+            title: attrs["title"],
+            service_at: times.select { |time| time["attributes"]["time_type"] == "service" }.map { |time| time["attributes"]["starts_at"] }.min,
+            times: times.map { |time| copied_time(time) },
+            items: items.sort_by { |item| item["attributes"]["sequence"] }.map { |item| copied_item(item, included) },
+            notes: notes.map { |note| { id: note["id"], category: note["attributes"]["category_name"], content: note["attributes"]["content"] } },
+            people: people.map { |person| copied_person(person, teams) }
+        }
+    end
+
     IN_SCOPE = ["Sunday AM Service", "Sunday PM Service", "Wednesday Service", "Special Events"]
 
     def upcoming(from, to, names = IN_SCOPE)
@@ -118,6 +142,45 @@ module PCO
     end
 
     private
+
+    def every_page(endpoint, **params)
+        data, included = [], []
+        loop do
+            res = endpoint.get(per_page: 100, offset: data.size, **params)
+            data += res["data"]
+            included += res["included"].to_a
+            return [data, included] if data.size >= res["meta"]["total_count"]
+            raise "Only #{data.size} of #{res["meta"]["total_count"]} came back" if res["data"].empty?
+        end
+    end
+
+    def copied_time(time)
+        attrs = time["attributes"]
+        { id: time["id"], type: attrs["time_type"], name: attrs["name"], starts_at: attrs["starts_at"], ends_at: attrs["ends_at"] }
+    end
+
+    def copied_item(item, included)
+        attrs = item["attributes"]
+        find = ->(ref) { included.find { |inc| inc.values_at("type", "id") == ref.values_at("type", "id") }&.fetch("attributes") if ref }
+        arrangement = find.(item.dig("relationships", "arrangement", "data"))
+        notes = item.dig("relationships", "item_notes", "data").to_a.filter_map(&find).map { |note| "#{note["category_name"]}: #{note["content"]}" }
+        sequence = attrs["custom_arrangement_sequence_full"] || arrangement&.dig("sequence_full")
+        {
+            id: item["id"],
+            title: attrs["title"].to_s.strip,
+            item_type: attrs["item_type"],
+            key_name: attrs["key_name"].presence,
+            arrangement: arrangement&.dig("name"),
+            sequence: sequence.presence && sequence.map { |part| part.values_at("label", "number").join(" ").strip }.join(", "),
+            notes: [attrs["description"].presence, *notes].compact
+        }
+    end
+
+    def copied_person(person, teams)
+        attrs = person["attributes"]
+        { id: person["id"], name: attrs["name"], team: teams[person.dig("relationships", "team", "data", "id")],
+          position: attrs["team_position_name"], status: attrs["status"] }
+    end
 
     def upcoming_plans(type, from, to)
         res = pco_api.services.v2.service_types[type["id"]].plans.get(filter: "after,before", after: from.to_date.iso8601,

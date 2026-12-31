@@ -4,34 +4,10 @@ gem "minitest", "< 6"
 ENV["MT_NO_PLUGINS"] = "1"
 require "minitest/autorun"
 require "time"
+require_relative "fake_api"
 require_relative "../pco/pco"
 
 class UpcomingTest < Minitest::Test
-    class FakeApi
-        attr_reader :calls
-
-        def initialize(responses, calls = [], path = [])
-            @responses, @calls, @path = responses, calls, path
-        end
-
-        def method_missing(name, *)
-            FakeApi.new(@responses, @calls, @path + [name.to_s])
-        end
-
-        def respond_to_missing?(*)
-            true
-        end
-
-        def [](id)
-            FakeApi.new(@responses, @calls, @path + [id.to_s])
-        end
-
-        def get(**params)
-            @calls << [@path.join("/"), params]
-            @responses.fetch(@path.join("/"))
-        end
-    end
-
     FROM = Time.parse("2026-12-20T12:00:00Z")
     TO = FROM + 14 * 86_400
 

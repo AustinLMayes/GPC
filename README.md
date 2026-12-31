@@ -40,6 +40,18 @@ It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one
 
 `test/fixtures/atem-1me4k-v8.2.txt` is a capture of a real switcher from [sofie-atem-connection](https://github.com/Sofie-Automation/sofie-atem-connection), MIT, copyright its authors.
 
+## Plan watch
+
+`pco/plan_watch.rb` compares every service in the next 10 days with the copy it saved last time and sends one card per plan through `ax tell` with what changed. It only reads Planning Center. It runs hourly as an ax job and does nothing between 22:00 and 07:00.
+
+Changes to the order, songs, keys and times push to the phone, and so does anyone on audio, lighting, ProPresenter or cameras. Everything else is on the card only. Songs `pco/song_watch.rb` is waiting on, or has announced, don't push again.
+
+```bash
+secrets ruby pco/plan_watch.rb --dry-run
+```
+
+Copies are in `~/.local/state/gpc/plan-watch.json`. To see what a change would say, edit a copy of that file and pass it with `--state` and `--dry-run`.
+
 ## Reading the live show
 
 `onyx-live` prints what Onyx is doing now: live cuelists, a page, macros, changes as they happen. Run it with no arguments for the list.
