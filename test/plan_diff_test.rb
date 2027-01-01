@@ -258,11 +258,46 @@ class PlanDiffTest < Minitest::Test
             who[:status] = "D"
             assert_said "#{who[:name]} declined #{said}", push: true
         end
-        ["Foyer Greeter", "Drums", "BGV Mic 1", "STAGE - Stage Hand"].each do |position|
+        ["Drums", "BGV Mic 1", "STAGE - Stage Hand"].each do |position|
             @after = sunday
             person(position)[:status] = "D"
             assert_equal [false], lines.map(&:push), position
         end
+    end
+
+    def test_people_on_other_teams_are_never_said
+        ["First Impressions", "Cafe", "Platform", "Children's", "Parking", nil].each do |team|
+            @before, @after = sunday, sunday
+            [@before, @after].each { |plan| plan[:people].find { |p| p[:position] == "Lighting" || p[:position] == "VISUALS - Lighting" }[:team] = team }
+            who = person("VISUALS - Lighting")
+            who[:status] = "D"
+            assert_empty lines, team.inspect
+            @after[:people].delete(who)
+            assert_empty lines, team.inspect
+            assert_empty lines(@after, @before), team.inspect
+        end
+    end
+
+    def test_a_move_between_a_watched_team_and_another_is_still_said
+        singer = person("BGV Mic 1")
+        singer.merge!(position: "Cashier", team: "Cafe")
+        assert_said "#{singer[:name]} moved from BGV Mic 1 to Cashier", push: false
+        @before, @after = @after, @before
+        assert_said "#{singer[:name]} moved from Cashier to BGV Mic 1", push: false
+        @before, @after = sunday, sunday
+        who = person("VISUALS - Lighting")
+        who.merge!(position: "Cashier", team: "Cafe")
+        assert_said "#{who[:name]} moved from Lighting to Cashier", push: true
+        who[:id] = "again"
+        assert_said "#{who[:name]} taken off Lighting", push: true
+        @before, @after = @after, @before
+        assert_said "#{who[:name]} added to Lighting, confirmed", push: true
+    end
+
+    def test_a_team_it_doesnt_know_is_named
+        assert_empty PlanDiff.unknown_teams(@after[:people])
+        others = ["Platform", "Children's", "Worship Band", "Worship Band", nil].map { |team| { team: team } }
+        assert_equal ["Worship Band", "no team"], PlanDiff.unknown_teams(@after[:people] + others)
     end
 
     def test_people_added_taken_off_confirmed_and_moved

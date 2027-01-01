@@ -6,6 +6,8 @@ module PlanDiff
 
     Line = Struct.new(:text, :push)
 
+    WATCHED_TEAMS = ["Production Team", "Band", "Vocals"]
+    OTHER_TEAMS = ["First Impressions", "Cafe", "Platform", "Children's"]
     PRODUCTION = /\A(audio|visuals|cams)\b|sound|light|propresenter|video|camera/i
     BLANK_SONG = /\A((opening )?worship )?song(\s+(\d+|reprise))?\z/i
     A_COPY = 5
@@ -21,6 +23,8 @@ module PlanDiff
             pairs.flat_map { |old, new| item(old, new, after[:items], announced) } + title(before, after) +
             notes(before[:notes], after[:notes]) + people(before[:people], after[:people])
     end
+
+    def unknown_teams(people) = people.map { |person| person[:team] || "no team" }.uniq - WATCHED_TEAMS - OTHER_TEAMS
 
     private
 
@@ -192,6 +196,8 @@ module PlanDiff
 
     def people(before, after)
         pairs, removed, added = match(before, after) { |person| person.values_at(:name, :team, :position) }
+        pairs = pairs.select { |both| both.any? { |who| watched?(who) } }
+        removed, added = [removed, added].map { |some| some.select { |who| watched?(who) } }
         pairs.flat_map { |old, new| person(old, new) } +
             added.map { |who| Line.new("#{who[:name]} added to #{spot(who)}, #{status(who) || "not confirmed yet"}", production?(who)) } +
             removed.map { |who| Line.new("#{who[:name]} taken off #{spot(who)}", production?(who)) }
@@ -208,6 +214,8 @@ module PlanDiff
     end
 
     def status(person) = { "C" => "confirmed", "D" => "declined" }[person[:status]]
+
+    def watched?(person) = WATCHED_TEAMS.include?(person[:team])
 
     def production?(person) = person.values_at(:team, :position).any? { |name| name.to_s.match?(PRODUCTION) }
 

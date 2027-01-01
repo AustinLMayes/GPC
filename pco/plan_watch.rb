@@ -50,6 +50,8 @@ class PlanWatch
 
         copy = read(plan, entry && entry[:copy])
         day = day(copy, plans)
+        unknown = PlanDiff.unknown_teams(copy[:people])
+        puts "#{day}: unknown team #{unknown.join(", ")}, so its people are left out" if unknown.any?
         songs = @announced.fetch(plan[:plan_id], {})
         if entry.nil?
             @entries << { copy: copy, said: [], songs_heard: songs.is_a?(Hash) && songs.any? }

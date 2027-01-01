@@ -44,7 +44,7 @@ It starts itself. `pco/schedule_builds.rb` runs hourly as an ax job and adds one
 
 `pco/plan_watch.rb` compares every service in the next 10 days with the copy it saved last time and sends one card per plan through `ax tell` with what changed. It only reads Planning Center. It runs hourly as an ax job and does nothing between 22:00 and 07:00.
 
-Changes to the order, songs, keys and times push to the phone, and so does anyone on audio, lighting, ProPresenter or cameras. Everything else is on the card only. Songs `pco/song_watch.rb` is waiting on, or has announced, don't push again.
+Changes to the order, songs, keys and times push to the phone, and so does anyone on audio, lighting, ProPresenter or cameras. Everything else is on the card only. People are only watched on Production Team, Band and Vocals: other teams are left out, and one it doesn't know is named in the run's output. Songs `pco/song_watch.rb` is waiting on, or has announced, don't push again.
 
 ```bash
 secrets ruby pco/plan_watch.rb --dry-run

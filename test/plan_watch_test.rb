@@ -120,6 +120,30 @@ class PlanWatchTest < Minitest::Test
         assert_equal "- You Deserve The Glory key changed from D to E", @board.told.last[2]
     end
 
+    def test_a_change_to_another_team_leaves_the_card_alone
+        look
+        item("You Deserve The Glory")["key_name"] = "Db"
+        look
+        @board.up = true
+        said = kept.first[:said]
+        cashier = @plan["team_members"]["data"].find { |p| p["attributes"]["team_position_name"] == "Cashier" }["attributes"]
+        cashier["status"] = cashier["status"] == "C" ? "D" : "C"
+        look
+        assert_includes @out, "Sunday: no change"
+        assert_equal 1, told.size
+        assert_equal said, kept.first[:said]
+        assert_equal cashier["status"], kept.first[:copy][:people].find { |p| p[:position] == "Cashier" }[:status]
+    end
+
+    def test_a_renamed_team_is_named_in_the_output
+        look
+        refute_includes @out, "unknown team"
+        @plan["team_members"]["included"].find { |t| t["attributes"]["name"] == "Band" }["attributes"]["name"] = "Worship Band"
+        look
+        assert_includes @out, "Sunday: unknown team Worship Band, so its people are left out"
+        assert_empty told
+    end
+
     def test_a_section_that_comes_back_empty_keeps_the_last_good_copy_and_the_rest_is_still_checked
         look
         good = kept.first[:copy]
